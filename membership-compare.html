@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-view="fit">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf1e5">
+  <meta name="description" content="查看待办贴免费版与订阅版的功能和额度区别。">
+  <title>免费版与订阅版区别 · 待办贴</title>
+  <link rel="icon" href="assets/app-icon.png">
+  <style>
+    :root{color-scheme:light;--page:#faf1e5;--ink:#4b3324;--accent:#a84e19;--border:#dec9b5;--focus:#9d4b1f;--zoom-width:2400px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink)}a{color:inherit}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;width:min(100%,2400px);margin:auto;padding:12px 16px}
+    .home{font-size:16px;font-weight:600;text-decoration:none;border-radius:6px;padding:7px 0}.home:hover{color:var(--accent)}
+    .controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}button,.original{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 12px;border:1px solid var(--border);border-radius:8px;background:#fffaf4;color:var(--ink);font:inherit;font-size:14px;line-height:1.5;text-decoration:none;cursor:pointer}
+    button[aria-pressed="true"]{border-color:var(--accent);background:#f6dfc8;color:#873c11}button:hover,.original:hover{background:#f1dfce}button:active,.original:active{background:#e8ccb0}
+    button:focus-visible,a:focus-visible,.image-stage:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+    main{width:min(100%,2400px);margin:auto;padding:0 12px 20px}h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .hint{margin:0 4px 10px;color:#765844;font-size:14px;line-height:1.5}.image-stage{overflow-x:auto;border-radius:10px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .comparison{display:block;width:100%;height:auto;max-width:none}html[data-view="large"] .comparison{width:max(100%,var(--zoom-width))}
+    @media(max-width:700px){:root{--zoom-width:1200px}.toolbar{padding:10px 12px}.home{font-size:15px}.controls{gap:6px}button,.original{padding:6px 9px;min-height:36px}main{padding-inline:6px}.hint{margin-inline:6px}}
+    @media print{.toolbar,.hint{display:none}main{width:100%;padding:0}.image-stage{overflow:visible}html[data-view] .comparison{width:100%}}
+  </style>
+  <script>if(matchMedia('(max-width:700px)').matches)document.documentElement.dataset.view='large';</script>
+</head>
+<body>
+  <header class="toolbar">
+    <a class="home" href="/">待办贴官网</a>
+    <nav class="controls" aria-label="对比图显示方式">
+      <button type="button" data-mode="fit" aria-pressed="true">适应宽度</button>
+      <button type="button" data-mode="large" aria-pressed="false">放大查看</button>
+      <a class="original" href="assets/images/membership-comparison-20261203.png" target="_blank" rel="noopener">查看原图</a>
+    </nav>
+  </header>
+  <main>
+    <h1>待办贴免费版与订阅版区别</h1>
+    <p class="hint" id="image-hint">放大后可左右滑动查看，也可打开原图继续缩放。</p>
+    <section class="image-stage" tabindex="0" aria-label="免费版与订阅版功能对比图" aria-describedby="image-hint">
+      <img class="comparison" src="assets/images/membership-comparison-20261203.png" width="2400" height="1762" fetchpriority="high" alt="待办贴免费版与订阅版功能对比：免费版包含普通待办、5个自定义清单、5篇便签及基础功能；订阅版扩展数量额度，并提供高级提醒、自定义重复、跨日期范围与时间段、四象限高级归类、全部皮肤和贴边方式、日历与全部现有导出格式。">
+    </section>
+  </main>
+  <script>
+    const root=document.documentElement,buttons=document.querySelectorAll('[data-mode]');
+    function show(mode){root.dataset.view=mode;buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));}
+    buttons.forEach(button=>button.addEventListener('click',()=>show(button.dataset.mode)));
+    show(root.dataset.view);
+  </script>
+</body>
+</html>
