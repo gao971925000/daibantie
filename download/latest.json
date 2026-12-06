@@ -1,18 +1,16 @@
 {
   "version": "1.1.4",
-  "downloadUrl": "https://www.daibantie.com/download/releases/v1.1.4/0143fb0d5a4122ae0d39473e2f9d86d53331b5f5da5dd2d38b5e994183dc8cdc/Daibantie-v1.1.4-x64.exe",
-  "sha256": "0143fb0d5a4122ae0d39473e2f9d86d53331b5f5da5dd2d38b5e994183dc8cdc",
-  "fileSizeBytes": 6831158,
-  "publishedAt": "2026-12-06T05:39:19.4845327+00:00",
-  "sourceCommit": "5e62f761d48f94bff4b303eca7e639d7e558c15e",
+  "downloadUrl": "https://www.daibantie.com/download/releases/v1.1.4/ae055f5acc1fb005f98a4b318277e567b7f98931546472a53e1fde9ebbea908c/Daibantie-v1.1.4-x64.exe",
+  "sha256": "ae055f5acc1fb005f98a4b318277e567b7f98931546472a53e1fde9ebbea908c",
+  "fileSizeBytes": 6831578,
+  "publishedAt": "2026-12-06T07:36:31.7368224+00:00",
+  "sourceCommit": "c48565ef840999cb81db81265a282c3f82e28153",
   "notes": [
-    "本次更新优化云同步接收速度，并修复更新检测及设置窗口显示问题。",
+    "本次1.1.4版本更新重点优化云同步，并修复设置窗口等问题。（1.1.3版本已上线云同步，详细使用可在设置-关于中查看更新记录）",
     "【优化】",
-    "- 云同步上传与接收分别调度：本机修改合并上传，其他设备的更新尽快接收。",
-    "- 优化新设备首次同步及图片、附件的增量下载，减少传输中断后的重复下载。",
+    "- 优化同步机制，其他设备的修改可更快同步。",
+    "- 优化新设备首次同步及图片、附件下载，减少传输中断后的重复下载。",
     "【修复】",
-    "- 修复正式云同步客户端无法正常检查更新的问题。",
-    "- 修复设置窗口被主面板遮挡的问题。",
-    "- 修复部分便签分组同步请求被拒绝的问题。"
+    "- 修复设置窗口被主面板遮挡的问题。"
   ]
 }
