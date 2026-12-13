@@ -1,0 +1,140 @@
+body { margin:0; background:#fffefb; }
+body:has(#player[open]) { overflow:hidden; }
+html { scrollbar-gutter:stable; }
+#dbt-web-preview.tutorial-page {
+  min-height:100vh; display:flex; flex-direction:column;
+  --secondary:#66625e;
+}
+#dbt-web-preview.tutorial-page [hidden] { display:none; }
+#dbt-web-preview.tutorial-page .wrap { width:100%; max-width:1320px; }
+#dbt-web-preview.tutorial-page main { flex:1; padding-bottom:54px; }
+#dbt-web-preview.tutorial-page .navbar { position:relative; }
+.tutorial-page .navbar::after {
+  content:""; position:absolute; bottom:0; left:0; width:100%;
+  height:1px; background:var(--line);
+}
+.tutorial-nav, .tutorial-nav > *, .tutorial-title, .player-bar, .local-file, .failure {
+  display:flex; align-items:center;
+}
+.tutorial-nav { gap:clamp(18px,2.5vw,38px); font-size:16px; }
+.tutorial-nav > *, .tutorial-title a { min-height:44px; white-space:nowrap; }
+.tutorial-nav [aria-current] {
+  color:var(--orange-deep); font-weight:600; gap:6px; position:relative;
+}
+.tutorial-nav [aria-current]::after {
+  content:""; position:absolute; bottom:0; left:calc(50% - 13px);
+  width:26px; height:3px; background:var(--orange); border-radius:3px;
+}
+.tutorial-page svg {
+  width:1.1em; height:1.1em; stroke:currentColor; fill:none;
+  stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+}
+.tutorial-title { justify-content:space-between; padding:clamp(24px,2.65vw,40px) 0 24px; }
+#dbt-web-preview .tutorial-title h1 {
+  order:0; margin:0; position:relative; font-size:clamp(27px,2.5vw,36px); line-height:1.32; letter-spacing:-.04em;
+}
+#dbt-web-preview.tutorial-page .footer-records { border-top:0; padding-top:0; }
+.tutorial-title h1 span, .tutorial-title h1 span::before, .tutorial-title h1 span::after {
+  position:absolute; content:""; width:3px; height:.31em;
+  background:var(--orange); border-radius:3px;
+}
+.tutorial-title h1 span { left:107%; top:-.08em; transform:rotate(20deg); }
+.tutorial-title h1 span::before { left:.34em; top:.04em; height:.42em; transform:rotate(30deg); }
+.tutorial-title h1 span::after { left:.61em; top:.31em; transform:rotate(57deg); }
+#dbt-web-preview .tutorial-title a, #dbt-web-preview #local-review { color:var(--secondary); font-size:14px; }
+#dbt-web-preview #local-review { margin:-8px 0 24px; }
+#dbt-web-preview #empty-catalog {
+  padding:clamp(56px,10vh,112px) 16px; text-align:center; background:var(--cream); border-radius:16px;
+}
+.upcoming-icon {
+  margin:0 auto 26px; display:grid; place-items:center; width:76px; height:76px; border-radius:50%;
+  background:#fce1d3; box-shadow:0 0 0 9px #f9ece2; color:var(--orange-deep);
+}
+.upcoming-icon svg { width:40px; height:40px; stroke-width:1.55; }
+.upcoming-icon path { fill:currentColor; }
+#dbt-web-preview #empty-catalog #empty-title {
+  display:block; font-size:clamp(23px,2vw,28px); margin:0 0 9px;
+}
+#empty-catalog #empty-title::after { content:none; }
+#empty-catalog p { color:var(--secondary); font-size:15px; }
+#dbt-web-preview #empty-catalog .action { margin-top:24px; color:var(--orange-deep); border-color:#f3c5b4; }
+#dbt-web-preview #empty-catalog .action:is(:hover,:focus-visible) { background:#fff3ec; border-color:var(--orange); }
+#dbt-web-preview #empty-catalog .action:active { background:#fce1d3; }
+#lessons section + section { margin-top:clamp(24px,2.45vw,36px); }
+#dbt-web-preview #lessons h2 {
+  display:flex; align-items:center; gap:9px; margin-bottom:clamp(11px,1.05vw,16px);
+  font-size:clamp(18px,1.5vw,22px); font-weight:650; letter-spacing:-.03em; line-height:1.5;
+}
+#lessons h2::after { content:""; margin-left:8px; height:1px; background:var(--line); flex:1; }
+#lessons h2 svg { color:var(--orange-deep); }
+.lesson-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px clamp(12px,1.5vw,22px); }
+#dbt-web-preview .lesson {
+  display:flex; flex-direction:column; align-items:stretch; gap:9px; min-width:0; text-align:left;
+  border:0; border-radius:12px; background:none; padding:0;
+  font-size:clamp(14px,1.14vw,16px); line-height:1.5; font-weight:500; overflow-wrap:anywhere;
+}
+.poster { position:relative; display:block; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:var(--cream); }
+#dbt-web-preview .poster img { width:100%; height:100%; object-fit:cover; transition:transform .22s ease-out; }
+.poster::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #532e160c; background:linear-gradient(transparent 65%,#3d251114);
+}
+.play, .runtime { position:absolute; bottom:7%; color:white; background:#272425c4; z-index:1; }
+.play {
+  left:4%; width:clamp(24px,13%,34px); aspect-ratio:1; display:grid; place-items:center;
+  border-radius:50%; transition:background .18s;
+}
+.play::before {
+  content:""; width:36%; height:44%; margin-left:8%;
+  background:white; clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.runtime { right:4%; font-size:12px; padding:0 6px; line-height:1.6; font-variant-numeric:tabular-nums; border-radius:4px; }
+#dbt-web-preview #player {
+  width:min(1000px,94vw); max-width:none; max-height:94vh; max-height:94dvh;
+  background:var(--paper); border:0; border-radius:16px; box-shadow:0 15px 65px #23191138;
+  margin:auto; padding:0; color:var(--ink); overflow:auto; overscroll-behavior:contain;
+}
+#player::backdrop { background:#1f1c1ab8; }
+.player-bar { justify-content:space-between; gap:16px; padding:8px 12px 8px 20px; }
+#dbt-web-preview .player-bar h2 { font-size:18px; line-height:1.5; letter-spacing:0; }
+#dbt-web-preview .dismiss {
+  flex:none; width:44px; height:44px; border:0; border-radius:10px;
+  background:transparent; font-size:26px; line-height:1; padding:0;
+}
+#player video { display:block; width:100%; max-height:70vh; max-height:70dvh; aspect-ratio:16/9; background:#151413; }
+.local-file,.failure,.track-error { padding:12px 20px; gap:12px; flex-wrap:wrap; font-size:14px; color:var(--secondary); }
+.failure { color:var(--orange-deep); }
+#dbt-web-preview.tutorial-page :is(a,button:enabled):hover,
+#dbt-web-preview.tutorial-page :is(a,button:enabled):focus-visible { color:var(--orange-deep); }
+#dbt-web-preview.tutorial-page :is(a,button:enabled):active { color:var(--orange-deep); background:var(--cream); }
+#dbt-web-preview.tutorial-page :is(a,button,video):focus-visible { outline:2px solid var(--orange-deep); outline-offset:3px; }
+#dbt-web-preview.tutorial-page video:focus-visible { outline-offset:-3px; }
+#dbt-web-preview.tutorial-page button:disabled { cursor:default; opacity:.55; }
+#dbt-web-preview.tutorial-page .dismiss:hover { background:var(--cream); }
+.lesson:is(:hover,:focus-visible) .play { background:var(--orange-deep); }
+#dbt-web-preview .lesson:is(:hover,:focus-visible) img { transform:scale(1.04); }
+#dbt-web-preview .lesson:active img { transform:scale(1.01); }
+@media(max-width:900px) {
+  .lesson-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tutorial-nav { font-size:14px; gap:16px; }
+}
+@media(max-width:680px) {
+  #dbt-web-preview.tutorial-page .navbar { height:auto; gap:5px; flex-wrap:wrap; padding-block:10px 5px; }
+  #dbt-web-preview.tutorial-page .wrap { padding-inline:4%; }
+  .tutorial-nav { width:100%; gap:0; justify-content:space-between; font-size:clamp(13px,3.55vw,15px); }
+  .tutorial-nav > * { justify-content:center; min-width:44px; }
+  .tutorial-title { padding:16px 0; }
+  .lesson-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px 12px; }
+  #dbt-web-preview .lesson { gap:6px; }
+  .player-bar { padding-left:12px; }
+  #dbt-web-preview .player-bar h2 { font-size:16px; }
+}
+@media(max-width:370px) {
+  .tutorial-nav svg { display:none; }
+  .tutorial-nav { flex-wrap:wrap; gap:4px; }
+  .tutorial-nav > * { min-width:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #dbt-web-preview .lesson .poster img, #dbt-web-preview .action, .play { transition:none; }
+  #dbt-web-preview .lesson:is(:hover,:focus-visible,:active) img { transform:none; }
+}

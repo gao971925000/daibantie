@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fffefb">
+  <title>视频教程 · 待办贴</title>
+  <link rel="icon" href="assets/app-icon.svg">
+  <link rel="stylesheet" href="assets/css/home.css?v=20261213">
+  <link rel="stylesheet" href="assets/css/video-tutorials.css">
+  <script defer src="assets/js/video-catalog.js"></script>
+  <script defer src="assets/js/video-tutorials.js"></script>
+</head>
+<body>
+<div id="dbt-web-preview" class="tutorial-page">
+  <header class="wrap navbar">
+    <a class="brand" href="index.html"><img src="assets/home-20261121/logo.webp" width="80" height="80" alt="">待办贴</a>
+    <nav class="tutorial-nav" aria-label="主导航">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#appearance">界面</a>
+      <a href="usage-guide.html">使用说明</a>
+      <span aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>视频教程</span>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="tutorial-title">
+      <h1>视频教程<span aria-hidden="true"></span></h1>
+      <a href="index.html">←&nbsp; 返回首页</a>
+    </div>
+    <p id="local-review" hidden>本地预览 · 选择录屏即可试播，文件不会上传。</p>
+    <div id="lessons">
+      <section id="empty-catalog" aria-labelledby="empty-title">
+        <div class="upcoming-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg></div>
+        <h2 id="empty-title">视频后续上传</h2>
+        <p>想先了解贴边、待办和便签的操作？</p>
+        <a class="action" href="usage-guide.html">查看图文使用说明 <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+    <template id="lesson">
+      <button type="button" class="lesson" aria-haspopup="dialog">
+        <span class="poster">
+          <img width="640" height="360" loading="lazy" decoding="async" alt="">
+          <span class="play" aria-hidden="true"></span>
+          <span class="runtime"></span>
+        </span>
+        <span class="lesson-name"></span>
+      </button>
+    </template>
+    <template id="section-icons">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 10a10 10 0 1 1-6.2-7.4M8 11l4 4L22 4"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13v6q0 2-2 2H6q-2 0-2-2V5q0-2 2-2h7M2 7h4M2 12h4M2 17h4M10 14l1-4 8-8 3 3-8 8z"/></svg>
+    </template>
+    <dialog id="player" aria-labelledby="player-title">
+      <div class="player-bar">
+        <h2 id="player-title"></h2>
+        <button type="button" class="dismiss" aria-label="关闭视频" autofocus>×</button>
+      </div>
+      <video controls playsinline preload="none" hidden></video>
+      <div class="local-file" hidden>
+        <input type="file" accept="video/mp4,video/webm,video/quicktime" hidden>
+        <button type="button" class="choose action">选择本地录屏</button>
+        <span id="caption-note"></span>
+      </div>
+      <div class="failure" role="alert" hidden>
+        <span></span>
+        <button type="button" class="retry action">重新加载</button>
+      </div>
+      <p class="track-error" role="status" hidden>字幕未能加载，仍可继续观看。</p>
+    </dialog>
+  </main>
+  <footer class="business-footer">
+    <div class="wrap footer-content">
+      <div class="footer-records">
+        <p>© 2026 待办贴 · 桌面待办与便签</p>
+        <div class="filing-links">
+          <a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">鲁ICP备2026062339号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=37082802000470" rel="noopener noreferrer" target="_blank"><img src="assets/police-filing.png" alt="" width="20" height="22">鲁公网安备37082802000470号</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
