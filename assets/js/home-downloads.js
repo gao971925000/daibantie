@@ -24,8 +24,8 @@
         var setup = 'Daibantie-v' + release.version + '-x64-setup.exe';
         if (filename !== simple && filename !== historical && filename !== setup) return null;
       } else {
-        var suffix = target.id === 'macos-aarch64' ? '-arm64.dmg' : '-x86_64.dmg';
-        if (!filename.endsWith(suffix)) return null;
+        var suffixes = target.id === 'macos-aarch64' ? ['-arm64.dmg', '-aarch64.dmg'] : ['-x86_64.dmg'];
+        if (!suffixes.some(function (suffix) { return filename.endsWith(suffix); })) return null;
       }
       return { path: url.pathname, filename: filename };
     } catch (_) { return null; }
