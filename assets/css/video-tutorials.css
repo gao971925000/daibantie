@@ -43,23 +43,7 @@ html { scrollbar-gutter:stable; }
 .tutorial-title h1 span::after { left:.61em; top:.31em; transform:rotate(57deg); }
 #dbt-web-preview .tutorial-title a, #dbt-web-preview #local-review { color:var(--secondary); font-size:14px; }
 #dbt-web-preview #local-review { margin:-8px 0 24px; }
-#dbt-web-preview #empty-catalog {
-  padding:clamp(56px,10vh,112px) 16px; text-align:center; background:var(--cream); border-radius:16px;
-}
-.upcoming-icon {
-  margin:0 auto 26px; display:grid; place-items:center; width:76px; height:76px; border-radius:50%;
-  background:#fce1d3; box-shadow:0 0 0 9px #f9ece2; color:var(--orange-deep);
-}
-.upcoming-icon svg { width:40px; height:40px; stroke-width:1.55; }
-.upcoming-icon path { fill:currentColor; }
-#dbt-web-preview #empty-catalog #empty-title {
-  display:block; font-size:clamp(23px,2vw,28px); margin:0 0 9px;
-}
-#empty-catalog #empty-title::after { content:none; }
-#empty-catalog p { color:var(--secondary); font-size:15px; }
-#dbt-web-preview #empty-catalog .action { margin-top:24px; color:var(--orange-deep); border-color:#f3c5b4; }
-#dbt-web-preview #empty-catalog .action:is(:hover,:focus-visible) { background:#fff3ec; border-color:var(--orange); }
-#dbt-web-preview #empty-catalog .action:active { background:#fce1d3; }
+#lessons video { max-width:100%; height:auto; }
 #lessons section + section { margin-top:clamp(24px,2.45vw,36px); }
 #dbt-web-preview #lessons h2 {
   display:flex; align-items:center; gap:9px; margin-bottom:clamp(11px,1.05vw,16px);
@@ -68,6 +52,7 @@ html { scrollbar-gutter:stable; }
 #lessons h2::after { content:""; margin-left:8px; height:1px; background:var(--line); flex:1; }
 #lessons h2 svg { color:var(--orange-deep); }
 .lesson-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px clamp(12px,1.5vw,22px); }
+.lesson-grid .lesson:only-child { grid-column:1/-1; width:min(100%,460px); }
 #dbt-web-preview .lesson {
   display:flex; flex-direction:column; align-items:stretch; gap:9px; min-width:0; text-align:left;
   border:0; border-radius:12px; background:none; padding:0;

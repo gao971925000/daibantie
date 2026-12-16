@@ -8,9 +8,9 @@
   <title>视频教程 · 待办贴</title>
   <link rel="icon" href="assets/app-icon.svg">
   <link rel="stylesheet" href="assets/css/home.css?v=20261213">
-  <link rel="stylesheet" href="assets/css/video-tutorials.css">
-  <script defer src="assets/js/video-catalog.js"></script>
-  <script defer src="assets/js/video-tutorials.js"></script>
+  <link rel="stylesheet" href="assets/css/video-tutorials.css?v=20261215">
+  <script defer src="assets/js/video-catalog.js?v=20261215-3"></script>
+  <script defer src="assets/js/video-tutorials.js?v=20261215-2"></script>
 </head>
 <body>
 <div id="dbt-web-preview" class="tutorial-page">
@@ -31,12 +31,11 @@
     </div>
     <p id="local-review" hidden>本地预览 · 选择录屏即可试播，文件不会上传。</p>
     <div id="lessons">
-      <section id="empty-catalog" aria-labelledby="empty-title">
-        <div class="upcoming-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg></div>
-        <h2 id="empty-title">视频后续上传</h2>
-        <p>想先了解贴边、待办和便签的操作？</p>
-        <a class="action" href="usage-guide.html">查看图文使用说明 <span aria-hidden="true">→</span></a>
-      </section>
+      <noscript>
+        <h2>面板介绍</h2>
+        <video controls playsinline preload="none" width="960" poster="assets/tutorials/panel-intro.webp"
+               src="media/panel-intro-50f16f91.mp4"></video>
+      </noscript>
     </div>
     <template id="lesson">
       <button type="button" class="lesson" aria-haspopup="dialog">

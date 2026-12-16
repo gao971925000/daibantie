@@ -5,6 +5,10 @@ const tutorialSections = [
   {
     title: '面板设置',
     lessons: [
+      {
+        id: 'panel-intro', title: '面板介绍', duration: '01:49',
+        src: 'media/panel-intro-50f16f91.mp4', poster: 'assets/tutorials/panel-intro.webp'
+      },
       { id: 'dock', title: '选择贴边方式' },
       { id: 'auto-collapse', title: '开启自动收起' },
       { id: 'tabs', title: '显示与隐藏页签' },

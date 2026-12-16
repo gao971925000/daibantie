@@ -72,6 +72,12 @@
       location.replace('usage-guide.html' + (id === 'usage-guide' ? '' : '#' + chapter));
       return;
     }
+    if (id === 'macos-install-guide' && document.getElementById(id)) {
+      var mac = document.getElementById('platform-mac');
+      if (mac) mac.checked = true;
+      openReader(document.getElementById(id), root.querySelector('.mac-install-link'));
+      return;
+    }
     var dialog = document.getElementById(id);
     if (dialog && dialog.tagName === 'DIALOG') { openReader(dialog, null); return; }
     if (id === 'downloads' || id === 'download') { showDownloads(); return; }
@@ -80,7 +86,8 @@
     if (target) target.scrollIntoView();
   }
   window.addEventListener('hashchange', restoreSharedLink);
-  if (location.hash) requestAnimationFrame(restoreSharedLink);
+  if (location.hash === '#macos-install-guide') restoreSharedLink();
+  else if (location.hash) requestAnimationFrame(restoreSharedLink);
   root.querySelectorAll('[data-download]').forEach(function (link) {
     link.addEventListener('click', function () {
       link.classList.add('is-downloading');

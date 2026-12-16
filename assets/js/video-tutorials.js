@@ -9,6 +9,9 @@
   const failure = dialog.querySelector('.failure');
   const trackError = dialog.querySelector('.track-error');
   let video = dialog.querySelector('video');
+  let prepared;
+  // Closing a dialog can restore both focus and hover to its opener.
+  const requested = new WeakSet();
   let current;
   let opener;
   let fileUrl;
@@ -17,6 +20,7 @@
 
   // Give each playback attempt its own element. Old media events cannot update a new lesson.
   function resetPlayer() {
+    prepared = null;
     const old = video;
     video = document.createElement('video');
     video.controls = true;
@@ -33,8 +37,21 @@
     failure.hidden = true;
     trackError.hidden = true;
   }
+  // Keep the metadata and first frame on the same element that receives the click.
+  function prepareLesson(lesson) {
+    const connection = navigator.connection;
+    if (!lesson.src || current || requested.has(lesson) || document.hidden ||
+        connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) return;
+    if (prepared) resetPlayer();
+    requested.add(lesson);
+    prepared = lesson;
+    video.preload = 'metadata';
+    video.src = lesson.src;
+  }
   function playLesson() {
-    resetPlayer();
+    const reuse = prepared === current && !video.error && !fileUrl;
+    if (!reuse) resetPlayer();
+    prepared = null;
     const player = video;
     const lesson = current;
     player.hidden = false;
@@ -64,7 +81,7 @@
       failure.querySelector('span').textContent = messages[player.error?.code] || '视频加载失败。';
       failure.hidden = false;
     };
-    player.src = fileUrl || lesson.src;
+    if (!reuse) player.src = fileUrl || lesson.src;
     player.play().catch(error => {
       if (video !== player || error.name === 'AbortError' || error.name === 'NotAllowedError') return;
       if (!player.error) {
@@ -83,6 +100,7 @@
     opener = null;
   }
   function openPlayer(lesson, button) {
+    requested.add(lesson);
     current = lesson;
     opener = button;
     dialog.querySelector('#player-title').textContent = lesson.title;
@@ -115,6 +133,7 @@
   dialog.addEventListener('close', () => { if (!dialog.open) closePlayer(); });
   window.addEventListener('pagehide', () => {
     if (dialog.open) { dialog.close(); closePlayer(); }
+    else if (prepared) resetPlayer();
   });
 
   function render() {
@@ -124,7 +143,6 @@
     tutorialSections.forEach((group, index) => {
       const visible = group.lessons.filter(lesson => local || lesson.src);
       if (!visible.length) return;
-      document.querySelector('#empty-catalog').hidden = true;
       const section = document.createElement('section');
       const heading = document.createElement('h2');
       if (icons[index]) heading.append(icons[index].cloneNode(true));
@@ -133,12 +151,30 @@
       grid.className = 'lesson-grid';
       visible.forEach(lesson => {
         const button = template.firstElementChild.cloneNode(true);
-        button.querySelector('img').src = poster(lesson);
+        const cover = button.querySelector('img');
+        if (!list.querySelector('.lesson') && !grid.childElementCount) {
+          cover.loading = 'eager';
+          // Warm only the first lesson on this page, including on touch devices.
+          // Never fetch the rest of the catalog until the user picks a card.
+          if (!local) prepareLesson(lesson);
+        }
+        cover.src = poster(lesson);
         button.querySelector('.lesson-name').textContent = lesson.title;
         const time = button.querySelector('.runtime');
         time.textContent = lesson.src ? (lesson.duration || '') : '试播';
         time.hidden = !time.textContent;
-        button.addEventListener('click', () => openPlayer(lesson, button));
+        let hover;
+        button.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') hover = setTimeout(() => prepareLesson(lesson), 120);
+        });
+        button.addEventListener('pointerleave', () => clearTimeout(hover));
+        button.addEventListener('focus', () => {
+          if (button.matches(':focus-visible')) prepareLesson(lesson);
+        });
+        button.addEventListener('click', () => {
+          clearTimeout(hover);
+          openPlayer(lesson, button);
+        });
         grid.append(button);
       });
       section.append(heading, grid);
