@@ -64,6 +64,11 @@
     if (card) card.focus({ preventScroll: true });
   }
   root.querySelectorAll('a[href="#download"]').forEach(function (link) { link.addEventListener('click', showDownloads); });
+  function selectMobileTab() {
+    var mobile = document.getElementById('platform-mobile');
+    if (mobile) mobile.checked = true;
+  }
+  if (/Android/i.test(navigator.userAgent) && (!location.hash || /^#downloads?$/.test(location.hash))) selectMobileTab();
   function restoreSharedLink() {
     var id = location.hash.slice(1);
     // Keep previously shared links to the homepage reader and its chapters working.
@@ -80,6 +85,7 @@
     }
     var dialog = document.getElementById(id);
     if (dialog && dialog.tagName === 'DIALOG') { openReader(dialog, null); return; }
+    if (id === 'android' || id === 'platform-mobile') { selectMobileTab(); showDownloads(); return; }
     if (id === 'downloads' || id === 'download') { showDownloads(); return; }
     var aliases = { questions: 'faq', preview: 'appearance', top: 'dbt-top', main: 'dbt-top' };
     var target = aliases[id] && document.getElementById(aliases[id]);
