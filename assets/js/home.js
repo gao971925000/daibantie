@@ -49,26 +49,24 @@
       });
     });
   });
+  var downloads = document.getElementById('download');
   var downloadHighlightTimer;
-  function showDownloads(event) {
+  function showDownloads(event, platform) {
+    if (!downloads) return;
     if (event) event.preventDefault();
-    var downloads = document.getElementById('download');
-    var top = innerWidth >= 600 ? 0 : Math.max(0, downloads.getBoundingClientRect().top + scrollY - 20);
+    var bounds = downloads.getBoundingClientRect();
+    var alignPanel = innerWidth < 600 || bounds.bottom + scrollY > innerHeight;
+    var top = alignPanel ? Math.max(0, bounds.top + scrollY - 20) : 0;
     window.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     downloads.classList.add('is-highlighted');
     window.clearTimeout(downloadHighlightTimer);
-    downloadHighlightTimer = window.setTimeout(function () { downloads.classList.remove('is-highlighted'); }, 3000);
-    var selected = downloads.querySelector('input:checked');
-    var platform = selected && selected.id.slice('platform-'.length);
-    var card = platform && downloads.querySelector('.platform-' + platform + ' a[data-download]');
-    if (card) card.focus({ preventScroll: true });
+    downloadHighlightTimer = window.setTimeout(function () { downloads.classList.remove('is-highlighted'); }, 2200);
+    // A Mac visitor still needs to choose between M series and Intel.
+    var target = platform || (/Android/i.test(navigator.userAgent) ? 'mobile' : '');
+    var link = target && downloads.querySelector('.platform-' + target + ' a[data-download]');
+    (link || downloads).focus({ preventScroll: true });
   }
   root.querySelectorAll('a[href="#download"]').forEach(function (link) { link.addEventListener('click', showDownloads); });
-  function selectMobileTab() {
-    var mobile = document.getElementById('platform-mobile');
-    if (mobile) mobile.checked = true;
-  }
-  if (/Android/i.test(navigator.userAgent) && (!location.hash || /^#downloads?$/.test(location.hash))) selectMobileTab();
   function restoreSharedLink() {
     var id = location.hash.slice(1);
     // Keep previously shared links to the homepage reader and its chapters working.
@@ -78,14 +76,14 @@
       return;
     }
     if (id === 'macos-install-guide' && document.getElementById(id)) {
-      var mac = document.getElementById('platform-mac');
-      if (mac) mac.checked = true;
       openReader(document.getElementById(id), root.querySelector('.mac-install-link'));
       return;
     }
     var dialog = document.getElementById(id);
     if (dialog && dialog.tagName === 'DIALOG') { openReader(dialog, null); return; }
-    if (id === 'android' || id === 'platform-mobile') { selectMobileTab(); showDownloads(); return; }
+    if (id === 'android' || id === 'platform-mobile') { showDownloads(null, 'mobile'); return; }
+    if (id === 'platform-win') { showDownloads(null, 'win'); return; }
+    if (id === 'platform-mac' || id === 'platform-linux') { showDownloads(); return; }
     if (id === 'downloads' || id === 'download') { showDownloads(); return; }
     var aliases = { questions: 'faq', preview: 'appearance', top: 'dbt-top', main: 'dbt-top' };
     var target = aliases[id] && document.getElementById(aliases[id]);
@@ -95,11 +93,16 @@
   if (location.hash === '#macos-install-guide') restoreSharedLink();
   else if (location.hash) requestAnimationFrame(restoreSharedLink);
   root.querySelectorAll('[data-download]').forEach(function (link) {
+    var reset;
     link.addEventListener('click', function () {
+      window.clearTimeout(reset);
       link.classList.add('is-downloading');
       var caption = link.querySelector('[data-download-caption]');
       if (caption) caption.textContent = '已请求下载';
-      window.setTimeout(function () { link.classList.remove('is-downloading'); }, 900);
+      reset = window.setTimeout(function () {
+        link.classList.remove('is-downloading');
+        if (caption) caption.textContent = '';
+      }, 1300);
     });
   });
 })();
