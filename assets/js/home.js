@@ -51,9 +51,8 @@
   });
   var downloads = document.getElementById('download');
   var downloadHighlightTimer;
-  function showDownloads(event, platform) {
+  function showDownloads(platform) {
     if (!downloads) return;
-    if (event) event.preventDefault();
     var bounds = downloads.getBoundingClientRect();
     var alignPanel = innerWidth < 600 || bounds.bottom + scrollY > innerHeight;
     var top = alignPanel ? Math.max(0, bounds.top + scrollY - 20) : 0;
@@ -66,7 +65,6 @@
     var link = target && downloads.querySelector('.platform-' + target + ' a[data-download]');
     (link || downloads).focus({ preventScroll: true });
   }
-  root.querySelectorAll('a[href="#download"]').forEach(function (link) { link.addEventListener('click', showDownloads); });
   function restoreSharedLink() {
     var id = location.hash.slice(1);
     // Keep previously shared links to the homepage reader and its chapters working.
@@ -81,8 +79,8 @@
     }
     var dialog = document.getElementById(id);
     if (dialog && dialog.tagName === 'DIALOG') { openReader(dialog, null); return; }
-    if (id === 'android' || id === 'platform-mobile') { showDownloads(null, 'mobile'); return; }
-    if (id === 'platform-win') { showDownloads(null, 'win'); return; }
+    if (id === 'android' || id === 'platform-mobile') { showDownloads('mobile'); return; }
+    if (id === 'platform-win') { showDownloads('win'); return; }
     if (id === 'platform-mac' || id === 'platform-linux') { showDownloads(); return; }
     if (id === 'downloads' || id === 'download') { showDownloads(); return; }
     var aliases = { questions: 'faq', preview: 'appearance', top: 'dbt-top', main: 'dbt-top' };
