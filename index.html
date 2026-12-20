@@ -3,13 +3,39 @@
 <html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#fffefb" name="theme-color"/><title>待办贴 —— 贴在桌面边缘的轻量待办与便签</title>
 <meta content="待办贴把待办、清单与便签放在桌面边缘，支持日历、四象限、子任务、循环提醒、多种皮肤及图文记录。支持 Windows、macOS 和 Android，手机与电脑同步使用。" name="description"/>
+<script>
+// Set this before layout. Explicit section links and history traversal keep native positioning.
+(function () {
+  var visit = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var restore = location.hash || (visit && visit.type === 'back_forward');
+  if ('scrollRestoration' in history) history.scrollRestoration = restore ? 'auto' : 'manual';
+  if (restore) return;
+
+  // A reload can still inherit an offset saved by an older page. Never interrupt input.
+  var interacted = false;
+  var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  function onInput() { interacted = true; }
+  inputs.forEach(function (type) { window.addEventListener(type, onInput, { passive: true }); });
+  window.addEventListener('pageshow', function (event) {
+    // Cached history visits reuse this document without rerunning the initial script.
+    if (event.persisted) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+      return;
+    }
+    requestAnimationFrame(function () {
+      inputs.forEach(function (type) { window.removeEventListener(type, onInput); });
+      if (!interacted && !location.hash && window.scrollY) window.scrollTo(0, 0);
+    });
+  });
+})();
+</script>
 <link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=download-list-5" rel="stylesheet"/>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=download-list-2"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.7"></script></head><body><div id="dbt-web-preview">
-<header class="wrap navbar">
+<header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
 <nav aria-label="主导航" class="navlinks"><a href="#features">功能</a><a href="#appearance">界面</a><a class="guide-entry" href="usage-guide.html">使用说明</a><a class="guide-entry watch-guide" href="video-tutorials.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>视频教程</a><a href="#faq">常见问题</a></nav>
 </header>
-<main id="dbt-top">
+<main>
 <section class="hero wrap">
 <div class="hero-grid">
 <div class="hero-copy"><h1>待办不用藏在<br/><em>层层窗口</em>之后。</h1><p>待办和便签，贴在桌面边缘。<br/>需要时展开，专注时安静收起。</p>
