@@ -6,10 +6,14 @@ const tutorialSections = [
     title: '面板设置',
     lessons: [
       {
+        id: 'dock', title: '贴边方式和侧边页签的玩法', duration: '05:06',
+        src: 'media/panel-dock-2de6a37a.mp4', poster: 'assets/tutorials/panel-dock.webp',
+        featured: '新手必看', summary: '想让面板自动收起，又能随时找到它？跟着视频选好贴边方式，留下常用页签。'
+      },
+      {
         id: 'panel-intro', title: '面板介绍', duration: '01:49',
         src: 'media/panel-intro-50f16f91.mp4', poster: 'assets/tutorials/panel-intro.webp'
       },
-      { id: 'dock', title: '选择贴边方式' },
       { id: 'auto-collapse', title: '开启自动收起' },
       { id: 'tabs', title: '显示与隐藏页签' },
       { id: 'themes', title: '切换面板皮肤' },

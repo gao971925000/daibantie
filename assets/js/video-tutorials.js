@@ -40,7 +40,7 @@
   // Keep the metadata and first frame on the same element that receives the click.
   function prepareLesson(lesson) {
     const connection = navigator.connection;
-    if (!lesson.src || current || requested.has(lesson) || document.hidden ||
+    if (lesson.featured || !lesson.src || current || requested.has(lesson) || document.hidden ||
         connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) return;
     if (prepared) resetPlayer();
     requested.add(lesson);
@@ -154,9 +154,20 @@
         const cover = button.querySelector('img');
         if (!list.querySelector('.lesson') && !grid.childElementCount) {
           cover.loading = 'eager';
-          // Warm only the first lesson on this page, including on touch devices.
-          // Never fetch the rest of the catalog until the user picks a card.
-          if (!local) prepareLesson(lesson);
+          // Large featured recordings should load only on playback.
+          if (!local && !lesson.featured) prepareLesson(lesson);
+        }
+        if (lesson.featured) {
+          button.id = lesson.id;
+          button.classList.add('featured');
+          const tag = document.createElement('span');
+          tag.className = 'lesson-badge';
+          tag.textContent = lesson.featured;
+          button.querySelector('.poster').append(tag);
+          const summary = document.createElement('span');
+          summary.className = 'lesson-summary';
+          summary.textContent = lesson.summary;
+          button.append(summary);
         }
         cover.src = poster(lesson);
         button.querySelector('.lesson-name').textContent = lesson.title;
@@ -176,6 +187,10 @@
           openPlayer(lesson, button);
         });
         grid.append(button);
+        if (!local && lesson.featured && location.hash === '#' + lesson.id) {
+          // Run after the button is connected so focus can return to it on close.
+          queueMicrotask(() => openPlayer(lesson, button));
+        }
       });
       section.append(heading, grid);
       list.append(section);

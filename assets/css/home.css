@@ -418,3 +418,37 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
   #dbt-web-preview .platform-card,#dbt-web-preview .download-icon path:first-child{transition:none}
   #dbt-web-preview .platform-card:hover .download-icon path:first-child{transform:none}
 }
+
+/* Keep the illustrated guide in the gap between the download table and panel. */
+#dbt-web-preview .download-help .windows-install-link{
+  position:relative;justify-self:stretch;color:#a73c1d;font-weight:650;
+  background:#ffeadf;box-shadow:inset 0 0 0 1px #edb9a4;min-height:37px;padding-inline:6px;
+}
+#dbt-web-preview .download-help .windows-install-link:hover{background:#ffddc9;color:#8f3217}
+#dbt-web-preview .download-help .windows-install-link:active{background:#ffceb3}
+#dbt-web-preview .install-pointer{display:none}
+@media(min-width:761px){
+  #dbt-web-preview .main-panel-figure{justify-content:flex-end}
+}
+@media(min-width:1180px){
+  #dbt-web-preview .install-pointer{
+    position:absolute;left:calc(100% + 28px);bottom:0;width:136px;
+    display:flex;flex-direction:column;align-items:center;line-height:1.6;
+    color:#ad4425;font-weight:500;font-size:15px;white-space:nowrap;
+  }
+  #dbt-web-preview .install-pointer .guide-art{width:84px;height:64px;margin-bottom:5px}
+  #dbt-web-preview .install-pointer .guide-arrow{width:86px;height:42px;align-self:start;margin-left:-19px;color:#df7046}
+  #dbt-web-preview .windows-install-link:hover .install-pointer strong{text-decoration:underline;text-underline-offset:4px}
+}
+#dbt-web-preview .dock-lesson{
+  display:inline-flex;gap:8px;align-items:center;color:#ad4425;font-size:15px;font-weight:600;
+  min-height:40px;line-height:1.5;border-radius:6px;
+}
+#dbt-web-preview .dock-lesson svg{width:21px;height:21px;flex:none;color:#df6039}
+#dbt-web-preview .dock-lesson:hover{text-decoration:underline;text-underline-offset:4px}
+#dbt-web-preview .dock-lesson:active{color:#7f2811}
+#dbt-web-preview .dock-lesson:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:860px){
+  #dbt-web-preview #features .compact-section-head{align-items:start;flex-direction:column;gap:6px}
+  #dbt-web-preview .dock-lesson{font-size:14px}
+}
