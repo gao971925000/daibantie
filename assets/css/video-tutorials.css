@@ -124,17 +124,14 @@ html { scrollbar-gutter:stable; }
   #dbt-web-preview .lesson:is(:hover,:focus-visible,:active) img { transform:none; }
 }
 
-/* The first two published lessons share a row. Preview still uses the full grid. */
-#local-review[hidden] + #lessons .lesson-grid:has(.featured:first-child:nth-last-child(2)){
-  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;
-  gap:clamp(20px,3vw,42px);max-width:1070px;
+/* Equal cards for the published pair. Leave the larger preview catalog alone. */
+#local-review[hidden] + #lessons .lesson-grid:has(> :first-child:nth-last-child(2)){
+  grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;gap:24px;
 }
-#dbt-web-preview .lesson.featured .lesson-name{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.025em}
-.lesson-badge{position:absolute;z-index:1;left:4%;top:6%;border-radius:6px;background:#b33e1c;color:white;padding:5px 12px;font-size:14px;font-weight:650}
-.lesson-summary{color:var(--secondary);font-size:15px;line-height:1.7}
-.featured .play{background:#c74720;width:clamp(38px,10%,54px)}
-.featured .poster{box-shadow:0 5px 16px #50230012}
-@media(max-width:680px){
-  #local-review[hidden] + #lessons .lesson-grid:has(.featured:first-child:nth-last-child(2)){grid-template-columns:minmax(0,1fr);gap:26px}
-  .lesson-summary{font-size:14px}
+.lesson-badge{
+  position:absolute;z-index:1;left:4%;top:6%;border-radius:5px;background:#af401f;
+  color:white;padding:3px 9px;font-size:13px;font-weight:600;
+}
+@media(max-width:560px){
+  #local-review[hidden] + #lessons .lesson-grid:has(> :first-child:nth-last-child(2)){grid-template-columns:minmax(0,1fr)}
 }

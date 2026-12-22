@@ -159,15 +159,10 @@
         }
         if (lesson.featured) {
           button.id = lesson.id;
-          button.classList.add('featured');
           const tag = document.createElement('span');
           tag.className = 'lesson-badge';
           tag.textContent = lesson.featured;
           button.querySelector('.poster').append(tag);
-          const summary = document.createElement('span');
-          summary.className = 'lesson-summary';
-          summary.textContent = lesson.summary;
-          button.append(summary);
         }
         cover.src = poster(lesson);
         button.querySelector('.lesson-name').textContent = lesson.title;

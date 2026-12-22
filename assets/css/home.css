@@ -452,3 +452,13 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
   #dbt-web-preview #features .compact-section-head{align-items:start;flex-direction:column;gap:6px}
   #dbt-web-preview .dock-lesson{font-size:14px}
 }
+
+/* Small, static cue without shifting the desktop or mobile navigation. */
+#dbt-web-preview :is(.navlinks,.tutorial-nav) a.watch-guide{
+  position:relative;color:var(--orange-deep);font-weight:600;
+}
+#dbt-web-preview :is(.navlinks,.tutorial-nav) a.watch-guide::after{
+  content:"";position:absolute;right:-6px;top:calc(50% - 12px);
+  width:6px;height:6px;border-radius:50%;background:var(--orange);
+}
+#dbt-web-preview :is(.navlinks,.tutorial-nav) a.watch-guide:hover{text-decoration:underline;text-underline-offset:4px}

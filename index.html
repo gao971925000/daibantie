@@ -7,7 +7,20 @@
 // Set this before layout. Explicit section links and history traversal keep native positioning.
 (function () {
   var visit = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  var restore = location.hash || (visit && visit.type === 'back_forward');
+  // Older links from the guides left Safari pinned to index.html#features.
+  // Clear that legacy fragment before the browser lays out the target.
+  var legacy = /\/index\.html$/.test(location.pathname) && location.hash === '#features';
+  function clearSection() {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  if (legacy) clearSection();
+  function finishJump() {
+    if (/^#(feature-overview|features|appearance|faq)$/.test(location.hash)) clearSection();
+  }
+  window.addEventListener('hashchange', finishJump);
+  // Keep a fresh section link through the initial native jump, then retire it.
+  if (location.hash) window.addEventListener('pageshow', finishJump, { once: true });
+  var restore = location.hash || (!legacy && visit && visit.type === 'back_forward');
   if ('scrollRestoration' in history) history.scrollRestoration = restore ? 'auto' : 'manual';
   if (restore) return;
 
@@ -18,7 +31,7 @@
   inputs.forEach(function (type) { window.addEventListener(type, onInput, { passive: true }); });
   window.addEventListener('pageshow', function (event) {
     // Cached history visits reuse this document without rerunning the initial script.
-    if (event.persisted) {
+    if (event.persisted && !legacy) {
       if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
       return;
     }
@@ -29,7 +42,7 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261222-guide" rel="stylesheet"/>
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261222-nav" rel="stylesheet"/>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=download-list-2"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.7"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
@@ -115,8 +128,8 @@
 </div>
 </section>
 <section class="compact-features wrap" id="features">
-<div class="compact-section-head"><div><div class="eyebrow">重点功能</div><h2>计划、记录和提醒，放在一起。</h2></div>
-<a class="dock-lesson" href="video-tutorials.html#dock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.5v9l7-4.5z" fill="white"/></svg>新手必看 · 贴边方式和侧边页签的玩法</a></div>
+<div class="compact-section-head" id="feature-overview"><div><div class="eyebrow">重点功能</div><h2>计划、记录和提醒，放在一起。</h2></div>
+<a class="dock-lesson" href="video-tutorials.html#dock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.5v9l7-4.5z" fill="white"/></svg>推荐观看 · 贴边方式和侧边页签的玩法</a></div>
 <div class="compact-gallery" id="appearance">
 <input checked="" class="sr radio-choice" id="feature-edge" name="feature-view" type="radio"/><input class="sr radio-choice" id="feature-calendar" name="feature-view" type="radio"/><input class="sr radio-choice" id="feature-note" name="feature-view" type="radio"/><input class="sr radio-choice" id="feature-quadrant" name="feature-view" type="radio"/><input class="sr radio-choice" id="feature-skins" name="feature-view" type="radio"/>
 <div aria-label="功能界面选择" class="compact-tabs"><label for="feature-edge"><span class="tab-wide">贴边收起</span><span class="tab-short">贴边</span></label><label for="feature-calendar"><span class="tab-wide">日历与清单</span><span class="tab-short">日历清单</span></label><label for="feature-note"><span class="tab-wide">便签与资料</span><span class="tab-short">便签资料</span></label><label for="feature-quadrant"><span class="tab-wide">四象限</span><span class="tab-short">四象限</span></label><label for="feature-skins"><span class="tab-wide">皮肤风格</span><span class="tab-short">皮肤</span></label></div>
