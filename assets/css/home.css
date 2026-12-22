@@ -122,10 +122,10 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
 #dbt-web-preview .reader-head{position:sticky;top:0;z-index:2}
 #dbt-web-preview .install-body figure{margin:22px 0}
 #dbt-web-preview .install-body figure>img{display:block;width:100%;height:auto;max-height:none;border:1px solid var(--line);border-radius:8px}
-#dbt-web-preview .install-body figcaption,#dbt-web-preview .install-guide-page-number{font-size:12px;color:var(--muted);margin-top:8px}
+#dbt-web-preview .install-body figcaption{font-size:12px;color:var(--muted);margin-top:8px}
 #dbt-web-preview .install-body .install-guide-contents{display:flex;flex-wrap:wrap;gap:7px 18px;padding:15px 0;border-bottom:1px solid var(--line)}
-#dbt-web-preview .install-body .install-guide-contents a,#dbt-web-preview .download-fallback a{color:var(--orange-deep);text-decoration:underline;text-underline-offset:3px}
-#dbt-web-preview .install-body .install-guide-contents a:hover,#dbt-web-preview .download-fallback a:hover{color:#80301b}
+#dbt-web-preview .install-body .install-guide-contents a{color:var(--orange-deep);text-decoration:underline;text-underline-offset:3px}
+#dbt-web-preview .install-body .install-guide-contents a:hover{color:#80301b}
 #dbt-web-preview .install-body h4{font-size:16px;margin:24px 0 9px}
 
 /* Homepage refinement: product callouts, docking first, complete theme previews. */
@@ -239,13 +239,13 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
  #dbt-web-preview .compact-help .guide-entry{padding-inline:10px}
 }
 
-#dbt-web-preview #macos-install-guide{width:min(850px,94vw)}
-#dbt-web-preview #macos-install-guide .install-body{padding-top:4px}
-#dbt-web-preview #macos-install-guide section{padding:24px 0;scroll-margin-top:100px}
-#dbt-web-preview #macos-install-guide section+section{border-top:1px solid var(--line)}
-#dbt-web-preview #macos-install-guide h3{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.5}
-#dbt-web-preview #macos-install-guide h3 span{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#fae6db;color:var(--orange-deep);font-size:15px}
-#dbt-web-preview #macos-install-guide section p{color:var(--ink);line-height:1.85}
+#dbt-web-preview :is(#macos-install-guide,#install-guide){width:min(850px,94vw)}
+#dbt-web-preview :is(#macos-install-guide,#install-guide) .install-body{padding-top:4px}
+#dbt-web-preview :is(#macos-install-guide,#install-guide) section{padding:24px 0;scroll-margin-top:100px}
+#dbt-web-preview :is(#macos-install-guide,#install-guide) section+section{border-top:1px solid var(--line)}
+#dbt-web-preview :is(#macos-install-guide,#install-guide) h3{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.5}
+#dbt-web-preview :is(#macos-install-guide,#install-guide) h3 span{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#fae6db;color:var(--orange-deep);font-size:15px}
+#dbt-web-preview :is(#macos-install-guide,#install-guide) section p{color:var(--ink);line-height:1.85}
 #dbt-web-preview #macos-install-guide .mac-note{padding:12px 16px;border-radius:8px;background:var(--cream)}
 #dbt-web-preview #macos-install-guide .mac-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);align-items:center;gap:32px}
 #dbt-web-preview #macos-install-guide figure{margin:0 auto;width:100%;max-width:280px}
@@ -257,9 +257,19 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
 #dbt-web-preview #macos-install-guide a:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
 @media(max-width:680px){
  #dbt-web-preview #macos-install-guide .mac-pair{grid-template-columns:1fr;gap:16px}
- #dbt-web-preview #macos-install-guide section{padding:20px 0}
- #dbt-web-preview #macos-install-guide .reader-head{gap:8px}
- #dbt-web-preview #macos-install-guide .reader-head h2{font-size:18px}
+ #dbt-web-preview :is(#macos-install-guide,#install-guide) section{padding:20px 0}
+ #dbt-web-preview :is(#macos-install-guide,#install-guide) .reader-head{gap:8px}
+ #dbt-web-preview :is(#macos-install-guide,#install-guide) .reader-head h2{font-size:18px}
+}
+
+#dbt-web-preview #install-guide .win-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:28px;margin-top:16px}
+#dbt-web-preview #install-guide .win-step+.win-step{margin-top:24px}
+#dbt-web-preview #install-guide .win-step p:first-child{margin-top:0}
+#dbt-web-preview #install-guide .win-step img{width:100%;max-height:none;margin:0;border:1px solid var(--line);border-radius:10px}
+#dbt-web-preview #install-guide strong{color:var(--orange-deep)}
+@media(max-width:680px){
+ #dbt-web-preview #install-guide .win-step{grid-template-columns:1fr;gap:12px}
+ #dbt-web-preview #install-guide .win-step img{max-width:420px;justify-self:center}
 }
 
 /* Platform downloads */

@@ -42,7 +42,7 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261222-nav" rel="stylesheet"/>
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261222-win-steps" rel="stylesheet"/>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=download-list-2"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.7"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
@@ -197,29 +197,59 @@
   </section>
 </div>
 </dialog>
-<dialog aria-labelledby="install-title" closedby="any" id="install-guide"><div class="reader-head"><div><h2 id="install-title">Windows 安装流程说明</h2><p>按实际出现的提示，查看对应步骤</p></div><button aria-label="关闭安装说明" class="close" command="close" commandfor="install-guide">×</button></div><div class="install-body"><p class="download-fallback">下载线路无法访问时，可使用官网备用下载：<a data-download-backup="windows" download="Daibantie-v1.1.7-x64.exe" href="https://api.daibantie.com/download/releases/v1.1.7/ee56b7713b6f0f4d6b0776c3c23b7a5e71032fafceaedf4c20d60f5cd8adc0dc/Daibantie-v1.1.7-x64.exe">Windows 10 / 11</a> · <a data-download-backup="macos-aarch64" download="Daibantie-v1.1.7-aarch64.dmg" href="https://www.daibantie.com/download/releases/v1.1.7/cf2a06c6ae5bc73cc52bfea22df3c12543614a87b613b8e3b9d10c93c6f85ba8/Daibantie-v1.1.7-aarch64.dmg">Mac · Apple 芯片</a> · <a data-download-backup="macos-x86_64" download="Daibantie-v1.1.7-x86_64.dmg" href="https://www.daibantie.com/download/releases/v1.1.7/6d8314de8f3e7f85341dc8d882b3b65df9af324c35d5c9270accdd646f0cb452/Daibantie-v1.1.7-x86_64.dmg">Mac · Intel 芯片</a></p>
-<nav aria-label="按提示查找" class="install-guide-contents">
-<a href="#install-guide-download-step">下载安装</a>
-<a href="#install-guide-smartscreen">Windows 已保护你的电脑</a>
-<a href="#install-guide-smart-app-control">智能应用控制已阻止</a>
-</nav>
-<figure id="install-guide-download-step" tabindex="-1"><img alt="下载安装包。选择适合的 Windows 版本，从资源管理器打开安装包。如果 Edge 提示通常不会下载，核对来源后打开查看更多，在下载项菜单中选择保留。若浏览器明确报告文件有威胁，请停止并联系我们。" decoding="async" height="1496" loading="lazy" src="assets/docs/install-guide/page-1.png?v=20261113-windows-guide-images" width="1156"/><figcaption>第 1 页 / 共 4 页</figcaption></figure>
-<figure id="install-guide-smartscreen" tabindex="-1"><img alt="Windows 已保护你的电脑。确认从官网下载后，若 SmartScreen 提供这些选项，点击更多信息，核对文件名，再点仍要运行。" decoding="async" height="1496" loading="lazy" src="assets/docs/install-guide/page-2.png?v=20261113-windows-guide-images" width="1156"/><figcaption>第 2 页 / 共 4 页</figcaption></figure>
-<section aria-labelledby="smartAppControlTitle" class="install-guide-troubleshoot" id="install-guide-smart-app-control" tabindex="-1">
-<h3 id="smartAppControlTitle">智能应用控制已阻止可能不安全的应用</h3>
-<p>Windows 11 的智能应用控制会在安装向导打开前拦截它无法验证的程序。这个提示无法单独放行待办贴。</p>
-<figure><img alt="Windows 11 的实际拦截图。标题为智能应用控制已阻止可能不安全的应用，正文提示无法验证发布者。" decoding="async" height="376" loading="lazy" src="assets/docs/install-guide/smart-app-control.png?v=20261113-windows-guide-images" width="546"/><figcaption>点击左下角的确认按钮可关闭提示。</figcaption></figure>
-<ol>
-<li><strong>在个人电脑上选择关闭智能应用控制。</strong> 在「开始」菜单搜索「Windows 安全中心」，打开「应用和浏览器控制 → 智能应用控制设置」，选择「关」。随后双击官网安装包，按向导安装。</li>
-<li><strong>安装后检查防护状态。</strong>回到同一页面，如果能选「开」，可重新开启并尝试启动待办贴。重新开启后，系统仍可能拦截未签名的程序。</li>
-</ol>
-<p class="install-guide-page-number">第 3 页 / 共 4 页</p>
-<h4>Windows 安全中心入口示意</h4>
-<p>以下两张图为 Windows 10 设置界面。智能应用控制仅适用于 Windows 11，请按上面的路径操作。</p>
-<figure><img alt="Windows 10 设置首页，红框标出更新和安全。" decoding="async" height="790" loading="lazy" src="assets/docs/install-guide/windows-update-security.png?v=20261113-windows-guide-images" width="1000"/><figcaption>Windows 10 设置首页中的「更新和安全」</figcaption></figure>
-<figure><img alt="Windows 10 设置的保护区域，红框标出 Windows 安全中心和应用和浏览器控制。" decoding="async" height="790" loading="lazy" src="assets/docs/install-guide/windows-security-entry.png?v=20261113-windows-guide-images" width="1000"/><figcaption>Windows 安全中心中的「应用和浏览器控制」</figcaption></figure>
-<p class="install-guide-page-number">第 4 页 / 共 4 页</p>
-</section>
-</div></dialog>
+<dialog aria-labelledby="install-title" closedby="any" id="install-guide">
+  <div class="reader-head">
+    <h2 id="install-title">Windows 安装流程说明</h2>
+    <button type="button" aria-label="关闭安装说明" class="close" command="close" commandfor="install-guide">×</button>
+  </div>
+  <div class="install-body">
+    <section id="install-guide-download-step">
+      <h3><span>1</span>下载安装包</h3>
+      <p>在待办贴官网的 Windows 下载区点击「10 / 11 x64」。如果下载顺利，直接按第 3 步安装。</p>
+    </section>
+    <section>
+      <h3><span>2</span>如果 Edge 提示「通常不会下载」</h3>
+      <div class="win-step">
+        <p>确认安装包来自待办贴官网，点击<strong>「查看更多」</strong>，在下载项菜单中选择<strong>「保留」</strong>。</p>
+        <img src="assets/docs/install-guide/edge-more.png" width="580" height="276" loading="lazy" decoding="async" alt="Edge 下载列表左下角的「查看更多」按钮"/>
+      </div>
+      <div class="win-step">
+        <p>如果弹窗只显示「删除」，点击它<strong>右侧的下拉箭头</strong>，再选择<strong>「保留」</strong>。</p>
+        <img src="assets/docs/install-guide/edge-keep.png" width="561" height="640" loading="lazy" decoding="async" alt="红箭头指向「删除」按钮右侧的下拉箭头"/>
+      </div>
+    </section>
+    <section>
+      <h3><span>3</span>双击安装包</h3>
+      <div class="win-step">
+        <div>
+          <p>保留安装包后，等下载完成，打开「下载」文件夹，<strong>双击待办贴的 .exe 安装包</strong>，按安装向导完成安装。</p>
+          <p>也可以在浏览器的下载列表中点击「打开文件」。</p>
+        </div>
+        <img src="assets/docs/install-guide/edge-open.png" width="669" height="210" loading="lazy" decoding="async" alt="下载完成后，安装包名称下方的「打开文件」入口"/>
+      </div>
+    </section>
+    <section id="install-guide-smartscreen">
+      <h3>如果出现「Windows 已保护你的电脑」</h3>
+      <div class="win-step">
+        <p>点击<strong>「更多信息」</strong>，查看安装包的文件名。</p>
+        <img src="assets/docs/install-guide/windows-more.png" width="735" height="405" loading="lazy" decoding="async" alt="提示窗口左上方的「更多信息」入口"/>
+      </div>
+      <div class="win-step">
+        <p>核对文件名，确认是从待办贴官网下载的安装包后，点击<strong>「仍要运行」</strong>，按安装向导完成安装。</p>
+        <img src="assets/docs/install-guide/windows-run.png" width="680" height="600" loading="lazy" decoding="async" alt="提示窗口底部的「仍要运行」按钮"/>
+      </div>
+    </section>
+    <section id="install-guide-smart-app-control">
+      <h3>如果出现「智能应用控制已阻止可能不安全的应用」</h3>
+      <div class="win-step">
+        <div>
+          <p>点击左下角的按钮关闭提示。</p>
+          <p>在「开始」菜单搜索并打开「Windows 安全中心」，选择「应用和浏览器控制」→「智能应用控制设置」查看当前状态。</p>
+        </div>
+        <img src="assets/docs/install-guide/smart-app-control.png" width="546" height="376" loading="lazy" decoding="async" alt="Windows 11 智能应用控制的拦截窗口"/>
+      </div>
+    </section>
+  </div>
+</dialog>
 </div>
 </body></html>
