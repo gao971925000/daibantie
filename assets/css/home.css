@@ -267,6 +267,10 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
 #dbt-web-preview #install-guide .win-step p:first-child{margin-top:0}
 #dbt-web-preview #install-guide .win-step img{width:100%;max-height:none;margin:0;border:1px solid var(--line);border-radius:10px}
 #dbt-web-preview #install-guide strong{color:var(--orange-deep)}
+#dbt-web-preview #install-guide .win-zoom{display:block;cursor:zoom-in;border-radius:10px}
+#dbt-web-preview #install-guide .win-zoom:hover img{border-color:var(--orange)}
+#dbt-web-preview #install-guide .win-zoom:active img{border-color:var(--orange-deep)}
+#dbt-web-preview #install-guide .win-zoom:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
 @media(max-width:680px){
  #dbt-web-preview #install-guide .win-step{grid-template-columns:1fr;gap:12px}
  #dbt-web-preview #install-guide .win-step img{max-width:420px;justify-self:center}

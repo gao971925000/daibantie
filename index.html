@@ -42,7 +42,7 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261222-win-steps" rel="stylesheet"/>
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261222-win-control" rel="stylesheet"/>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=download-list-2"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.7"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
@@ -243,10 +243,30 @@
       <h3>如果出现「智能应用控制已阻止可能不安全的应用」</h3>
       <div class="win-step">
         <div>
-          <p>点击左下角的按钮关闭提示。</p>
-          <p>在「开始」菜单搜索并打开「Windows 安全中心」，选择「应用和浏览器控制」→「智能应用控制设置」查看当前状态。</p>
+          <p>记下被拦截的安装包文件名，点击弹窗左下角的按钮关闭提示。</p>
+          <p>在 Windows 11 的「开始」菜单搜索并打开<strong>「Windows 安全中心」</strong>，点击「应用和浏览器控制」→<strong>「智能应用控制设置」</strong>。</p>
         </div>
         <img src="assets/docs/install-guide/smart-app-control.png" width="546" height="376" loading="lazy" decoding="async" alt="Windows 11 智能应用控制的拦截窗口"/>
+      </div>
+      <p>如果状态为<strong>「开」</strong>，智能应用控制无法单独放行待办贴。请保留防护，将安装包文件名和拦截提示发至 admin@daibantie.com，获取安装帮助。单位电脑请联系管理员。</p>
+      <p>如果状态为「评估」或「关」，请核对弹窗标题。若显示「Windows 已保护你的电脑」，按上方同名步骤操作。</p>
+    </section>
+    <section id="install-guide-security-entry">
+      <h3>在 Windows 10 中打开安全中心</h3>
+      <div class="win-step">
+        <p>按 <strong>Win + I</strong> 打开「设置」，点击<strong>「更新和安全」</strong>。</p>
+        <a class="win-zoom" href="assets/docs/install-guide/windows-update-security.png" target="_blank" rel="noopener" aria-label="在新标签页查看「更新和安全」大图">
+          <img src="assets/docs/install-guide/windows-update-security.png" width="1000" height="790" loading="lazy" decoding="async" alt="Windows 10 设置首页，红框标出左下方的「更新和安全」"/>
+        </a>
+      </div>
+      <div class="win-step">
+        <div>
+          <p>点击左侧的<strong>「Windows 安全中心」</strong>，再点击右侧「保护区域」中的<strong>「应用和浏览器控制」</strong>。</p>
+          <p>Windows 10 没有「智能应用控制」开关，无需查找该选项。</p>
+        </div>
+        <a class="win-zoom" href="assets/docs/install-guide/windows-security-entry.png" target="_blank" rel="noopener" aria-label="在新标签页查看「应用和浏览器控制」大图">
+          <img src="assets/docs/install-guide/windows-security-entry.png" width="1000" height="790" loading="lazy" decoding="async" alt="红框依次标出左侧的「Windows 安全中心」和右侧的「应用和浏览器控制」"/>
+        </a>
       </div>
     </section>
   </div>
