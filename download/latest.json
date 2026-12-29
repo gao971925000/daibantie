@@ -1,10 +1,10 @@
 {
   "version": "1.1.8",
-  "downloadUrl": "https://www.daibantie.com/download/releases/v1.1.8/124b458c07c2efd20362d59e9e4e90179799de7dbcdc9f14566c3326a79683b8/Daibantie-v1.1.8-x64.exe",
-  "sha256": "124b458c07c2efd20362d59e9e4e90179799de7dbcdc9f14566c3326a79683b8",
-  "fileSizeBytes": 8952735,
+  "downloadUrl": "https://www.daibantie.com/download/releases/v1.1.8/e423207bf75946a40672e264d776610f4047ad1876c53719fedca976ae99fe74/Daibantie-v1.1.8-x64.exe",
+  "sha256": "e423207bf75946a40672e264d776610f4047ad1876c53719fedca976ae99fe74",
+  "fileSizeBytes": 8934007,
   "publishedAt": "2026-12-28T20:55:42.6957404+00:00",
-  "sourceCommit": "494e88985627156baf63572783440c2f1648d68e",
+  "sourceCommit": "d11ba0965e67177328c838a1c1a7b7ee90b925eb",
   "notes": [
     "本次更新版本为1.1.8，以下为更新清单：",
     "【新增】",
@@ -27,5 +27,6 @@
     "【修复】",
     "- 修复手机端便签图片同步到 pc端后提示「图片数据无效」及图片预览异常的问题。",
     "- 修复其他一些已知问题。"
-  ]
+  ],
+  "inAppSha256": "124b458c07c2efd20362d59e9e4e90179799de7dbcdc9f14566c3326a79683b8"
 }
