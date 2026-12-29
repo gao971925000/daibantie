@@ -68,16 +68,16 @@
   <div id="platform-mac" class="platform-panel platform-mac" role="group" aria-labelledby="os-mac">
     <div id="os-mac" class="platform-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16.8 1c.2 1.3-.5 2.8-1.4 3.8-.8 1-2.1 1.7-3.5 1.6-.1-1.3.5-2.7 1.4-3.7A5.5 5.5 0 0 1 16.8 1ZM20.7 8.6c-2.7 1.7-3.3 6.1.6 8-1.1 3-3 6-5 6-1.3 0-2.1-.9-3.9-.9s-2.6.9-3.8.9c-2.6.1-6-5.6-6-10 0-3.8 2.5-6.3 5.5-6.3 1.6 0 3 1 4.1 1 1 0 2.5-1.1 4.4-1.1 1.8 0 3.2.8 4.1 2.4Z"/></svg>macOS</div>
     <div class="platform-cards">
-      <a aria-label="下载 macOS 版，Apple M 系列芯片" aria-describedby="version-macos-aarch64" class="platform-card" data-download="" data-download-platform="macos-aarch64" download="Daibantie-v1.1.8-aarch64.dmg" href="https://api.daibantie.com/download/releases/v1.1.8/89e42b338b1ae107c91aa840bc8738e22318dfbeb76e6c1b778e9881985d11c8/Daibantie-v1.1.8-aarch64.dmg" rel="noopener">
+      <a aria-label="下载 macOS 版，Apple M 系列芯片" aria-describedby="version-macos-aarch64" class="platform-card" data-download="" data-download-platform="macos-aarch64" download="Daibantie-v1.1.8-aarch64.dmg" href="https://api.daibantie.com/download/releases/v1.1.8/96ed173ceb2296cef11a782c0e646301c3783a177e759f9f0d3364844616f044/Daibantie-v1.1.8-aarch64.dmg" rel="noopener">
         <strong>M 芯片</strong>
         <span class="release-version" id="version-macos-aarch64" data-mac-release-version="">v1.1.8</span>
-        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-mac-release-size="" hidden="">10.24 MB</span>
+        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-mac-release-size="" hidden="">10.25 MB</span>
         <span class="download-caption sr" data-download-caption="" role="status"></span>
       </a>
-      <a aria-label="下载 macOS 版，Intel 芯片" aria-describedby="version-macos-x86_64" class="platform-card" data-download="" data-download-platform="macos-x86_64" download="Daibantie-v1.1.8-x86_64.dmg" href="https://api.daibantie.com/download/releases/v1.1.8/b69a6a13f05d963bc5d22ae4174cb77fdcae0572cbfce49d4b4b0309ffb99649/Daibantie-v1.1.8-x86_64.dmg" rel="noopener">
+      <a aria-label="下载 macOS 版，Intel 芯片" aria-describedby="version-macos-x86_64" class="platform-card" data-download="" data-download-platform="macos-x86_64" download="Daibantie-v1.1.8-x86_64.dmg" href="https://api.daibantie.com/download/releases/v1.1.8/df737974bbe85ea35077583eab0ad0cb1527a6aa8555dcbc70fbdfff794aea71/Daibantie-v1.1.8-x86_64.dmg" rel="noopener">
         <strong>Intel 芯片</strong>
         <span class="release-version" id="version-macos-x86_64" data-mac-intel-release-version="">v1.1.8</span>
-        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-mac-intel-release-size="" hidden="">10.93 MB</span>
+        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-mac-intel-release-size="" hidden="">10.94 MB</span>
         <span class="download-caption sr" data-download-caption="" role="status"></span>
       </a>
     </div>
@@ -155,45 +155,36 @@
 </div>
 <div class="install-body">
   <nav aria-label="按安装步骤查找" class="install-guide-contents">
-    <a href="#macos-install">下载安装</a>
-    <a href="#macos-warning">未打开应用</a>
-    <a href="#macos-privacy">隐私与安全</a>
-    <a href="#macos-confirm">确认打开</a>
-    <a href="#macos-auth">验证身份</a>
+    <a href="#macos-install">选择版本</a>
+    <a href="#macos-warning">安装或升级</a>
+    <a href="#macos-privacy">打开应用</a>
+    <a href="#macos-confirm">钥匙串授权</a>
+    <a href="#macos-auth">遇到问题</a>
   </nav>
   <section id="macos-install" tabindex="-1">
-    <h3><span>1</span>下载并安装待办贴</h3>
-    <p>打开苹果菜单  →「关于本机」。如果芯片名称以 Apple M 开头，请下载 <strong>Apple 芯片版</strong>。如果处理器是 Intel，请下载 <strong>Intel 芯片版</strong>。</p>
-    <p>如果旧版还在运行，请先从待办贴菜单选择「退出」，等待保存完成。</p>
-    <p>双击下载的 .dmg 文件，把「待办贴.app」拖到「Applications（应用程序）」文件夹。然后在「访达 → 应用程序」中双击「待办贴」。</p>
-    <p class="mac-note"><strong>能正常打开，就已安装完成。</strong>如果看到下图中的提示，请先确认安装包来自待办贴官网。当前版本尚未通过 Apple 公证。来源不明或系统明确提示含有恶意软件时，请停止安装。</p>
+    <h3><span>1</span>选择适合这台 Mac 的版本</h3>
+    <p>打开苹果菜单  →「关于本机」。芯片名称以 Apple M 开头，请下载 <strong>Apple 芯片版</strong>。处理器是 Intel，请下载 <strong>Intel 芯片版</strong>。</p>
+    <p>官网当前提供的两个 Mac 安装包均已使用 Developer ID 签名，并通过 Apple 公证。</p>
   </section>
-  <section id="macos-warning" class="mac-pair" tabindex="-1">
-    <div><h3><span>2</span>关闭首次打开提示</h3>
-      <p>如果系统提示未打开「待办贴.app」，请点左下角的<strong>「完成」</strong>。不要点「移到废纸篓」。</p></div>
-    <figure><img src="assets/docs/install-guide/macos-warning.png" width="572" height="512" loading="lazy" decoding="async" alt="未打开待办贴的提示窗口，左下角是“完成”"/></figure>
+  <section id="macos-warning" tabindex="-1">
+    <h3><span>2</span>安装或升级待办贴</h3>
+    <p>若已安装旧版，请先从待办贴菜单选择「退出」，等待保存完成。无需卸载旧版，请保留原有数据和钥匙串项目。</p>
+    <p>双击下载的 .dmg 文件，再双击里面的「待办贴」。出现安装提示时，选择<strong>「安装」</strong>。如果已经安装了相同的版本和构建，应用会直接打开。</p>
   </section>
   <section id="macos-privacy" tabindex="-1">
-    <h3><span>3</span>在「隐私与安全」中允许打开</h3>
-    <p>点屏幕左上角的苹果菜单  →「系统设置」→「隐私与安全」。向下滚动到「安全性」，找到系统阻止「待办贴.app」的提示，点右侧的<strong>「仍要打开」</strong>。</p>
-    <p>没看到按钮？回到「应用程序」再双击一次待办贴，然后在一小时内回到「隐私与安全」。无需更改「允许以下来源的应用程序」。</p>
-    <figure><a href="assets/docs/install-guide/macos-privacy.png" target="_blank" rel="noopener" aria-label="在新标签页查看隐私与安全设置大图"><img src="assets/docs/install-guide/macos-privacy.png" width="1480" height="1524" loading="lazy" decoding="async" alt="系统设置左侧选中“隐私与安全”，右侧安全性区域显示待办贴和“仍要打开”按钮"/></a><figcaption>点按图片可查看大图</figcaption></figure>
+    <h3><span>3</span>以后从「应用程序」打开</h3>
+    <p>安装完成后，在访达中推出「待办贴」磁盘映像。下次从<strong>「访达 → 应用程序」</strong>打开待办贴。如果安装在个人目录，请到个人文件夹的「应用程序」中查找。</p>
+    <p>如果桌面替身仍指向旧磁盘映像，请从已安装的待办贴重新创建替身。</p>
   </section>
-  <section id="macos-confirm" class="mac-pair" tabindex="-1">
-    <div><h3><span>4</span>再次确认打开</h3>
-      <p>系统询问是否打开「待办贴.app」时，确认来源可信后，点中间的<strong>「仍要打开」</strong>。最上方的蓝色按钮会把应用移到废纸篓。</p></div>
-    <figure><img src="assets/docs/install-guide/macos-confirm.png" width="526" height="640" loading="lazy" decoding="async" alt="打开待办贴的确认窗口，“仍要打开”位于“移到废纸篓”和“完成”之间"/></figure>
+  <section id="macos-confirm" tabindex="-1">
+    <h3><span>4</span>旧版升级后的钥匙串授权</h3>
+    <p>首次从旧签名版本升级时，macOS 可能分别请求读取隐私密钥和同步缓存密钥。请核对请求方是待办贴，仅在 macOS 系统授权窗口中输入 Mac 登录密码并选择「允许」。</p>
+    <p>待办贴会在本机保留原密钥。旧版保存的登录密码不会迁移，可能需要重新登录待办贴并开启自动登录。</p>
   </section>
-  <section id="macos-auth" class="mac-pair" tabindex="-1">
-    <div><h3><span>5</span>在 Mac 上验证身份</h3>
-      <p>如果系统要求验证，请在 <strong>macOS 系统弹窗</strong>中输入这台 Mac 的管理员用户名和密码，点<strong>「好」</strong>。</p>
-      <p>这里无需输入待办贴账号密码。请勿在网页中填写 Mac 密码。</p></div>
-    <figure><img src="assets/docs/install-guide/macos-auth.png" width="508" height="654" loading="lazy" decoding="async" alt="macOS 管理员验证窗口，用户名和密码下方是“好”按钮"/></figure>
-  </section>
-  <section id="macos-done" tabindex="-1">
-    <h3><span>6</span>打开待办贴</h3>
-    <p>验证完成后，如果待办贴没有自动启动，请从「访达 → 应用程序」再次双击「待办贴」。</p>
-    <p><a href="https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac" target="_blank" rel="noopener">查看 Apple 关于打开未知开发者 App 的说明</a></p>
+  <section id="macos-auth" tabindex="-1">
+    <h3><span>5</span>遇到问题怎么办</h3>
+    <p>若提示默认钥匙串已锁定，请在「钥匙串访问」中解锁后重试。若提示没有可用的默认钥匙串，请确认使用原来的 Mac 用户登录。请勿重置钥匙串或删除应用数据。</p>
+    <p class="mac-note">如果 macOS 提示无法验证应用或检测到恶意软件，请停止安装，保留系统保护。请将芯片类型和报错截图发至 admin@daibantie.com，截图中请遮住个人信息。</p>
   </section>
 </div>
 </dialog>

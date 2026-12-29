@@ -3,9 +3,9 @@
   "minimumSupportedVersion": "1.1.5",
   "platform": "macos",
   "arch": "x86_64",
-  "downloadUrl": "https://api.daibantie.com/download/releases/v1.1.8/b69a6a13f05d963bc5d22ae4174cb77fdcae0572cbfce49d4b4b0309ffb99649/Daibantie-v1.1.8-x86_64.dmg",
-  "sha256": "b69a6a13f05d963bc5d22ae4174cb77fdcae0572cbfce49d4b4b0309ffb99649",
-  "fileSizeBytes": 11464620,
+  "downloadUrl": "https://api.daibantie.com/download/releases/v1.1.8/df737974bbe85ea35077583eab0ad0cb1527a6aa8555dcbc70fbdfff794aea71/Daibantie-v1.1.8-x86_64.dmg",
+  "sha256": "df737974bbe85ea35077583eab0ad0cb1527a6aa8555dcbc70fbdfff794aea71",
+  "fileSizeBytes": 11466931,
   "notes": [
     "本次更新版本为 1.1.8，以下为更新清单",
     "【新增】",
