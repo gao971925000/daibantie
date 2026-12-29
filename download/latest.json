@@ -1,10 +1,10 @@
 {
   "version": "1.1.8",
-  "downloadUrl": "https://www.daibantie.com/download/releases/v1.1.8/e423207bf75946a40672e264d776610f4047ad1876c53719fedca976ae99fe74/Daibantie-v1.1.8-x64.exe",
-  "sha256": "e423207bf75946a40672e264d776610f4047ad1876c53719fedca976ae99fe74",
-  "fileSizeBytes": 8934007,
+  "downloadUrl": "https://www.daibantie.com/download/releases/v1.1.8/669edbdf2aca5aec10318859942c1b9c259ef5c1d9851628bbec7d2d7c5ecff0/Daibantie-v1.1.8-x64.exe",
+  "sha256": "669edbdf2aca5aec10318859942c1b9c259ef5c1d9851628bbec7d2d7c5ecff0",
+  "fileSizeBytes": 8934389,
   "publishedAt": "2026-12-28T20:55:42.6957404+00:00",
-  "sourceCommit": "d11ba0965e67177328c838a1c1a7b7ee90b925eb",
+  "sourceCommit": "0b0986a1f887a40b67fb8ed8b374b625ff84c5f0",
   "notes": [
     "本次更新版本为1.1.8，以下为更新清单：",
     "【新增】",
