@@ -42,7 +42,7 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-linux117" rel="stylesheet"/>
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-uos-help" rel="stylesheet"/>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=20261230-mobile-beta"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
@@ -185,21 +185,21 @@
     <p class="linux-network">首次安装请联网，已有的兼容组件会自动复用。</p>
   </div>
 </dialog>
-<dialog class="linux-download" id="download-uos" aria-labelledby="download-uos-title" aria-describedby="download-uos-hint uos-limit" closedby="any">
+<dialog class="linux-download" id="download-uos" aria-labelledby="download-uos-title" aria-describedby="download-uos-hint" closedby="any">
   <div class="reader-head">
     <div><h2 id="download-uos-title">下载统信 UOS 桌面版</h2><p>待办贴 v1.1.7 · DEB 安装包</p></div>
     <button type="button" class="close" aria-label="关闭统信下载" command="close" commandfor="download-uos">×</button>
   </div>
   <div class="linux-body">
     <p id="download-uos-hint">在终端输入 <code>uname -m</code>，按显示结果选择。</p>
-      <div class="uos-policy" id="uos-limit">
-        <strong>统信安装提示</strong>
-        <p>此包未签名，专业版 1070 默认会拦截，尚未通过该版本的安装和升级验证。</p>
-        <details>
-          <summary>提示“无有效的数字签名”怎么办？</summary>
-          <p>单位电脑请联系管理员。个人电脑可在「安全中心 → 安全工具 → 应用安全」查看策略。放宽限制会降低整机防护，调整前请阅读<a href="https://faq.uniontech.com/desktop/app/2eb3" target="_blank" rel="noopener noreferrer">统信官方说明</a>。</p>
-        </details>
-      </div>
+    <details class="uos-policy">
+      <summary>提示“无有效的数字签名”怎么办？</summary>
+      <ol>
+        <li>打开「安全中心」→「安全工具」→「应用安全」。</li>
+        <li>按<a href="https://faq.uniontech.com/desktop/app/2eb3" target="_blank" rel="noopener noreferrer">统信官方说明</a>调整安装策略。</li>
+        <li>重新双击下载的 .deb 安装包。</li>
+      </ol>
+    </details>
     <div class="linux-options">
         <a class="linux-package" download="Daibantie-UOS-v1.1.7-arm64.deb" href="download/releases/v1.1.7/99e44b25c40fd088ee695503962df1f4b667fdce1d3764355d2b96362a1637ff/Daibantie-UOS-v1.1.7-arm64.deb" aria-label="下载统信 ARM64 安装包，适用于 aarch64">
           <strong>ARM64</strong><svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -210,7 +210,6 @@
           <code>x86_64</code>
         </a>
     </div>
-    <p class="linux-network">首次安装请联网，已有的兼容组件会自动复用。</p>
   </div>
 </dialog>
 <dialog id="ios" aria-labelledby="ios-title" aria-describedby="ios-filing" closedby="any">
