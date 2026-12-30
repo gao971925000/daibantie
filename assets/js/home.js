@@ -49,21 +49,22 @@
       });
     });
   });
-  var copyButton = document.getElementById('ios-copy');
-  if (copyButton) {
-    var ios = document.getElementById('ios');
-    var link = document.getElementById('ios-link');
-    var status = document.getElementById('ios-copy-status');
+  ['ios', 'harmonyos'].forEach(function (id) {
+    var copyButton = document.getElementById(id + '-copy');
+    if (!copyButton) return;
+    var dialog = document.getElementById(id);
+    var link = document.getElementById(id + '-link');
+    var status = document.getElementById(id + '-copy-status');
     var resetCopy;
     function copyFeedback(success) {
-      if (!ios.open) return;
+      if (!dialog.open) return;
       window.clearTimeout(resetCopy);
       copyButton.textContent = success ? '已复制' : '复制链接';
       status.textContent = success ? '' : '请长按或右键点击上方链接，选择「复制链接」。';
       resetCopy = window.setTimeout(function () { copyButton.textContent = '复制链接'; }, 2500);
     }
     function copySelection() {
-      if (!ios.open) return;
+      if (!dialog.open) return;
       var selection = window.getSelection();
       var copied = false;
       try {
@@ -82,12 +83,12 @@
       } catch (_) { /* Some in-app browsers block clipboard access synchronously. */ }
       copySelection();
     });
-    ios.addEventListener('close', function () {
+    dialog.addEventListener('close', function () {
       window.clearTimeout(resetCopy);
       copyButton.textContent = '复制链接';
       status.textContent = '';
     });
-  }
+  });
   var downloads = document.getElementById('download');
   var downloadHighlightTimer;
   function showDownloads(platform) {

@@ -2,7 +2,7 @@
 
 <html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#fffefb" name="theme-color"/><title>待办贴 —— 贴在桌面边缘的轻量待办与便签</title>
-<meta content="待办贴把待办、清单与便签放在桌面边缘，支持日历、四象限、子任务、循环提醒、多种皮肤及图文记录。支持 Windows、macOS、Android 和 iOS 内测版，手机与电脑同步使用。" name="description"/>
+<meta content="待办贴把待办、清单与便签放在桌面边缘，支持日历、四象限、子任务、循环提醒、多种皮肤及图文记录。支持 Windows、macOS、Android，以及 iOS 和鸿蒙内测版，手机与电脑同步使用。" name="description"/>
 <script>
 // Set this before layout. Explicit section links and history traversal keep native positioning.
 (function () {
@@ -42,8 +42,8 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-ios-wechat" rel="stylesheet"/>
-<style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=20261230-ios-wechat"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-mobile-beta" rel="stylesheet"/>
+<style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=20261230-mobile-beta"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
 <nav aria-label="主导航" class="navlinks"><a href="#features">功能</a><a href="#appearance">界面</a><a class="guide-entry" href="usage-guide.html">使用说明</a><a class="guide-entry watch-guide" href="video-tutorials.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>视频教程</a><a href="#faq">常见问题</a></nav>
@@ -93,6 +93,11 @@
       </a>
       <button class="platform-card" type="button" aria-label="下载 iOS 内测版，查看安装步骤" aria-haspopup="dialog" command="show-modal" commandfor="ios">
         <strong>iOS</strong>
+        <span class="release-version">内测版</span>
+        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </button>
+      <button class="platform-card" type="button" aria-label="下载 鸿蒙 内测版，查看安装步骤" aria-haspopup="dialog" command="show-modal" commandfor="harmonyos">
+        <strong>鸿蒙</strong>
         <span class="release-version">内测版</span>
         <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       </button>
@@ -184,6 +189,40 @@
       <button type="button" id="ios-copy" aria-describedby="ios-link">复制链接</button>
     </div>
     <p id="ios-copy-status" role="status"></p>
+  </div>
+</dialog>
+<dialog id="harmonyos" aria-labelledby="harmonyos-title" aria-describedby="harmonyos-filing" closedby="any">
+  <div class="reader-head">
+    <div><h2 id="harmonyos-title">待办贴鸿蒙版安装步骤</h2><p>适用于 HarmonyOS 5.0 及以上版本的手机和平板</p></div>
+    <button type="button" aria-label="关闭鸿蒙安装说明" class="close" command="close" commandfor="harmonyos">×</button>
+  </div>
+  <div class="ios-body">
+    <p id="harmonyos-filing">鸿蒙内测版通过华为 AppTest 分发。测试名额和有效期以华为邀请页为准。</p>
+    <div class="ios-guide">
+      <ol role="list">
+        <li>
+          <h3>打开邀请链接</h3>
+          <p>在鸿蒙设备上点下方链接。若在微信内无法打开，请复制链接到华为浏览器。</p>
+        </li>
+        <li>
+          <h3>加入测试</h3>
+          <p>登录本机应用市场使用的华为账号，按邀请页提示加入待办贴测试。</p>
+        </li>
+        <li>
+          <h3>安装或更新</h3>
+          <p>按华为页面提示安装待办贴。已加入测试的用户请用原账号更新，无需卸载。</p>
+        </li>
+      </ol>
+      <figure>
+        <img width="148" height="148" src="assets/harmonyos-guide.svg" alt="用微信扫一扫，打开待办贴 鸿蒙 下载链接复制页" loading="lazy"/>
+        <figcaption><strong>用微信扫一扫</strong><br/>在手机上复制下载链接</figcaption>
+      </figure>
+    </div>
+    <div class="ios-download">
+      <a id="harmonyos-link" href="https://appgallery.huawei.com/apptest/3iqwXW5ucQJ" rel="noopener">https://appgallery.huawei.com/apptest/3iqwXW5ucQJ</a>
+      <button type="button" id="harmonyos-copy" aria-describedby="harmonyos-link">复制链接</button>
+    </div>
+    <p id="harmonyos-copy-status" role="status"></p>
   </div>
 </dialog>
 <dialog aria-labelledby="macos-install-title" closedby="any" id="macos-install-guide">
