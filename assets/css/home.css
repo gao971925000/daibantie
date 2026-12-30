@@ -512,6 +512,7 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
 #dbt-web-preview #ios-copy:hover{background:#a23b1d}
 #dbt-web-preview #ios-copy-status:not(:empty){margin-top:8px;text-align:center;color:#346d5c;font-size:14px}
 #dbt-web-preview .ios-guide figure{flex:none;margin:0;text-align:center;font-size:13px;color:#5d6464}
+#dbt-web-preview .ios-guide figcaption strong{color:#26664e;font-size:15px}
 #dbt-web-preview .ios-guide img{display:block;border-radius:10px;border:1px solid var(--line);margin-bottom:8px}
 @media(max-width:600px),(pointer:coarse) and (max-height:500px){
   #dbt-web-preview #ios .reader-head{padding:14px 16px}
@@ -519,6 +520,10 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
   #dbt-web-preview .ios-body{padding:16px 18px}
   #dbt-web-preview .ios-guide{margin:18px 0}
   #dbt-web-preview .ios-guide figure{display:none}
+  /* Scanning the QR code opens #ios directly. Keep copying within reach on small screens. */
+  #dbt-web-preview #ios:target .ios-body{display:flex;flex-direction:column}
+  #dbt-web-preview #ios:target .ios-download{margin-top:14px}
+  #dbt-web-preview #ios:target .ios-guide{order:1;margin-bottom:0}
   #dbt-web-preview .ios-download{display:block;text-align:center;padding:12px}
   #dbt-web-preview #ios-link{display:block;font-size:clamp(12px,3.5vw,15px)}
   #dbt-web-preview #ios-copy{width:100%;margin-top:10px}

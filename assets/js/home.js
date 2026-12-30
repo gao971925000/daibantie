@@ -59,7 +59,7 @@
       if (!ios.open) return;
       window.clearTimeout(resetCopy);
       copyButton.textContent = success ? '已复制' : '复制链接';
-      status.textContent = success ? '' : '请长按上方链接或右键选择「复制链接」。';
+      status.textContent = success ? '' : '请长按或右键点击上方链接，选择「复制链接」。';
       resetCopy = window.setTimeout(function () { copyButton.textContent = '复制链接'; }, 2500);
     }
     function copySelection() {
@@ -74,9 +74,13 @@
       copyFeedback(copied);
     }
     copyButton.addEventListener('click', function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link.href).then(function () { copyFeedback(true); }, copySelection);
-      } else copySelection();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link.href).then(function () { copyFeedback(true); }, copySelection);
+          return;
+        }
+      } catch (_) { /* Some in-app browsers block clipboard access synchronously. */ }
+      copySelection();
     });
     ios.addEventListener('close', function () {
       window.clearTimeout(resetCopy);
