@@ -542,3 +542,35 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
 @container downloads (max-width:315px){
   #dbt-web-preview .platform-mobile .platform-card{font-size:12px}
 }
+
+/* Keep architecture choices bound to the distribution's own upgrade identity. */
+#dbt-web-preview dialog.linux-download{width:min(470px,94vw)}
+#dbt-web-preview .linux-download .reader-head{padding:20px 24px;gap:8px}
+#dbt-web-preview .linux-download .reader-head h2{font-size:20px}
+#dbt-web-preview .linux-body{padding:20px 24px 22px;font-size:15px;line-height:1.65}
+#dbt-web-preview .linux-body code{font:500 14px/1.5 ui-monospace,Consolas,monospace}
+#dbt-web-preview .linux-body>p code{background:#f2f1eb;padding:3px 6px;border-radius:5px;white-space:nowrap}
+#dbt-web-preview .linux-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+#dbt-web-preview .linux-package{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px;
+  padding:14px 16px;color:#205c49;background:#eff6f2;border:1px solid #c9ded4;border-radius:14px;text-decoration:none;
+}
+#dbt-web-preview .linux-package strong{font-size:18px;font-weight:650}
+#dbt-web-preview .linux-package .download-icon{grid-area:1/2/3/3;color:inherit;width:20px;height:20px}
+#dbt-web-preview .linux-package code{color:#46665a;font-size:13px}
+#dbt-web-preview .linux-package:hover{background:#e3f1e9;border-color:#62947f}
+#dbt-web-preview .linux-package:active{background:#d4e8de}
+#dbt-web-preview .linux-package:focus-visible,#dbt-web-preview .uos-policy :focus-visible{outline:2px solid #346d5c;outline-offset:3px}
+#dbt-web-preview .linux-network{color:#626969;font-size:13px}
+#dbt-web-preview .uos-policy{margin-top:16px;padding:12px 15px;border-radius:12px;background:#fff2e5;color:#76421f;font-size:14px}
+#dbt-web-preview .uos-policy summary{margin-top:5px;cursor:pointer;font-weight:600}
+#dbt-web-preview .uos-policy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#dbt-web-preview .uos-policy :is(summary,a):hover{color:#a44113}
+#dbt-web-preview .uos-policy :is(summary,a):active{color:#552709}
+@media(max-width:480px){
+  #dbt-web-preview .linux-download .reader-head,#dbt-web-preview .linux-body{padding:15px 16px}
+  #dbt-web-preview .linux-download .reader-head h2{font-size:18px}
+  #dbt-web-preview .linux-body{font-size:14px}
+  #dbt-web-preview .linux-package{padding:10px}
+  #dbt-web-preview .linux-options{gap:8px}
+}

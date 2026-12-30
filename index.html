@@ -42,7 +42,7 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-mobile-beta" rel="stylesheet"/>
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-linux117" rel="stylesheet"/>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=20261230-mobile-beta"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
@@ -106,8 +106,16 @@
   <div id="platform-linux" class="platform-panel platform-linux" role="group" aria-labelledby="os-linux">
     <div id="os-linux" class="platform-name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x=".75" y="2.5" width="22.5" height="15.8" rx="3.25" fill="currentColor"/><path d="M12 18v3m-4 .5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M1 14.3h22" stroke="white" stroke-width="1.3"/></svg>国产桌面</div>
     <div class="platform-cards">
-      <div class="platform-status"><strong>麒麟 KYLIN</strong><span>优化中</span></div>
-      <div class="platform-status"><strong>统信 UOS</strong><span>优化中</span></div>
+      <button class="platform-card" type="button" aria-label="下载银河麒麟桌面版，选择处理器架构" aria-haspopup="dialog" command="show-modal" commandfor="download-kylin">
+        <strong>麒麟</strong>
+        <span class="release-version">v1.1.7</span>
+        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </button>
+      <button class="platform-card" type="button" aria-label="下载统信 UOS 桌面版，选择处理器架构" aria-haspopup="dialog" command="show-modal" commandfor="download-uos">
+        <strong>统信</strong>
+        <span class="release-version">v1.1.7</span>
+        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </button>
     </div>
   </div>
   <div class="download-help" role="group" aria-labelledby="install-help-label">
@@ -157,6 +165,54 @@
 <div class="footer-main"><a class="brand" href="#dbt-top"><img alt="" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴</a><nav aria-label="帮助与法律信息" class="footer-navigation"><button command="show-modal" commandfor="install-guide">安装说明</button><a class="guide-entry" href="usage-guide.html">使用说明</a><a class="guide-entry watch-guide" href="video-tutorials.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>视频教程</a><a href="mailto:admin@daibantie.com">联系我们</a></nav></div>
 <div class="footer-records"><p>© 2026 待办贴 · 桌面待办与便签</p><div class="filing-links"><a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">鲁ICP备2026062339号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=37082802000470" rel="noopener noreferrer" target="_blank"><img src="assets/police-filing.png" alt="" width="20" height="22" decoding="async"/>鲁公网安备37082802000470号</a></div></div>
 </div></footer>
+<dialog class="linux-download" id="download-kylin" aria-labelledby="download-kylin-title" aria-describedby="download-kylin-hint" closedby="any">
+  <div class="reader-head">
+    <div><h2 id="download-kylin-title">下载银河麒麟桌面版</h2><p>待办贴 v1.1.7 · DEB 安装包</p></div>
+    <button type="button" class="close" aria-label="关闭麒麟下载" command="close" commandfor="download-kylin">×</button>
+  </div>
+  <div class="linux-body">
+    <p id="download-kylin-hint">在终端输入 <code>uname -m</code>，按显示结果选择。</p>
+    <div class="linux-options">
+        <a class="linux-package" download="Daibantie-Kylin-v1.1.7-arm64.deb" href="download/releases/v1.1.7/f13e99916ec03a43d0272f76b3130e3e559f20bad18b37305f3c3618e713bd90/Daibantie-Kylin-v1.1.7-arm64.deb" aria-label="下载麒麟 ARM64 安装包，适用于 aarch64">
+          <strong>ARM64</strong><svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <code>aarch64</code>
+        </a>
+        <a class="linux-package" download="Daibantie-Kylin-v1.1.7-x64.deb" href="download/releases/v1.1.7/f065f4a1d99abcc80f6ea00db66eb88648c496f4061ef7d7b7059499f2056e7d/Daibantie-Kylin-v1.1.7-x64.deb" aria-label="下载麒麟 x64 安装包，适用于 x86_64">
+          <strong>x64</strong><svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <code>x86_64</code>
+        </a>
+    </div>
+    <p class="linux-network">首次安装请联网，已有的兼容组件会自动复用。</p>
+  </div>
+</dialog>
+<dialog class="linux-download" id="download-uos" aria-labelledby="download-uos-title" aria-describedby="download-uos-hint uos-limit" closedby="any">
+  <div class="reader-head">
+    <div><h2 id="download-uos-title">下载统信 UOS 桌面版</h2><p>待办贴 v1.1.7 · DEB 安装包</p></div>
+    <button type="button" class="close" aria-label="关闭统信下载" command="close" commandfor="download-uos">×</button>
+  </div>
+  <div class="linux-body">
+    <p id="download-uos-hint">在终端输入 <code>uname -m</code>，按显示结果选择。</p>
+      <div class="uos-policy" id="uos-limit">
+        <strong>统信安装提示</strong>
+        <p>此包未签名，专业版 1070 默认会拦截，尚未通过该版本的安装和升级验证。</p>
+        <details>
+          <summary>提示“无有效的数字签名”怎么办？</summary>
+          <p>单位电脑请联系管理员。个人电脑可在「安全中心 → 安全工具 → 应用安全」查看策略。放宽限制会降低整机防护，调整前请阅读<a href="https://faq.uniontech.com/desktop/app/2eb3" target="_blank" rel="noopener noreferrer">统信官方说明</a>。</p>
+        </details>
+      </div>
+    <div class="linux-options">
+        <a class="linux-package" download="Daibantie-UOS-v1.1.7-arm64.deb" href="download/releases/v1.1.7/99e44b25c40fd088ee695503962df1f4b667fdce1d3764355d2b96362a1637ff/Daibantie-UOS-v1.1.7-arm64.deb" aria-label="下载统信 ARM64 安装包，适用于 aarch64">
+          <strong>ARM64</strong><svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <code>aarch64</code>
+        </a>
+        <a class="linux-package" download="Daibantie-UOS-v1.1.7-x64.deb" href="download/releases/v1.1.7/c3f043e6a00ef206e08db57ba36082e05c310635041c788c839d904ce8b9134f/Daibantie-UOS-v1.1.7-x64.deb" aria-label="下载统信 x64 安装包，适用于 x86_64">
+          <strong>x64</strong><svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <code>x86_64</code>
+        </a>
+    </div>
+    <p class="linux-network">首次安装请联网，已有的兼容组件会自动复用。</p>
+  </div>
+</dialog>
 <dialog id="ios" aria-labelledby="ios-title" aria-describedby="ios-filing" closedby="any">
   <div class="reader-head">
     <div><h2 id="ios-title">待办贴 iOS 安装步骤</h2><p>适用于搭载 iOS 17 或更高版本的 iPhone</p></div>
