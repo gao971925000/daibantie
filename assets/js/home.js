@@ -49,6 +49,41 @@
       });
     });
   });
+  var copyButton = document.getElementById('ios-copy');
+  if (copyButton) {
+    var ios = document.getElementById('ios');
+    var link = document.getElementById('ios-link');
+    var status = document.getElementById('ios-copy-status');
+    var resetCopy;
+    function copyFeedback(success) {
+      if (!ios.open) return;
+      window.clearTimeout(resetCopy);
+      copyButton.textContent = success ? '已复制' : '复制链接';
+      status.textContent = success ? '' : '请长按上方链接或右键选择「复制链接」。';
+      resetCopy = window.setTimeout(function () { copyButton.textContent = '复制链接'; }, 2500);
+    }
+    function copySelection() {
+      if (!ios.open) return;
+      var selection = window.getSelection();
+      var copied = false;
+      try {
+        selection.selectAllChildren(link);
+        copied = document.execCommand('copy');
+      } catch (_) { /* The visible link still supports long-press copy. */ }
+      if (copied) selection.removeAllRanges();
+      copyFeedback(copied);
+    }
+    copyButton.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link.href).then(function () { copyFeedback(true); }, copySelection);
+      } else copySelection();
+    });
+    ios.addEventListener('close', function () {
+      window.clearTimeout(resetCopy);
+      copyButton.textContent = '复制链接';
+      status.textContent = '';
+    });
+  }
   var downloads = document.getElementById('download');
   var downloadHighlightTimer;
   function showDownloads(platform) {

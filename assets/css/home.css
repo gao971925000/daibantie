@@ -496,18 +496,30 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
 #dbt-web-preview .ios-guide p{margin-top:4px;color:#555b60}
 #dbt-web-preview .ios-guide p span{white-space:nowrap}
 #dbt-web-preview .ios-guide p a{color:#ae4023;text-decoration:underline;text-underline-offset:3px;font-weight:600}
-#dbt-web-preview .ios-join{
-  display:block;text-align:center;color:white;background:#ba4825;border-radius:24px;
-  margin-top:14px;padding:10px 18px;font-weight:600;line-height:26px;
+#dbt-web-preview .ios-download{
+  display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;
+  border:1px solid var(--line);border-radius:14px;background:var(--cream);
 }
-#dbt-web-preview .ios-join:hover{background:#a23b1d}
+#dbt-web-preview #ios-link{
+  flex:1;min-width:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere;
+  color:#354f46;-webkit-user-select:all;user-select:all;
+}
+#dbt-web-preview #ios-link:hover{text-decoration:underline}
+#dbt-web-preview #ios-copy{
+  flex:none;font-weight:600;line-height:24px;min-height:44px;padding:10px 20px;
+  border-radius:23px;color:white;background:#ba4825;border:0;
+}
+#dbt-web-preview #ios-copy:hover{background:#a23b1d}
+#dbt-web-preview #ios-copy-status:not(:empty){margin-top:8px;text-align:center;color:#346d5c;font-size:14px}
 #dbt-web-preview .ios-guide figure{flex:none;margin:0;text-align:center;font-size:13px;color:#5d6464}
 #dbt-web-preview .ios-guide img{display:block;border-radius:10px;border:1px solid var(--line);margin-bottom:8px}
-#dbt-web-preview .ios-tip{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:#63696d}
 @media(max-width:600px),(pointer:coarse) and (max-height:500px){
   #dbt-web-preview #ios .reader-head{padding:14px 16px}
   #dbt-web-preview #ios .reader-head h2{font-size:19px}
   #dbt-web-preview .ios-body{padding:16px 18px}
   #dbt-web-preview .ios-guide{margin:18px 0}
   #dbt-web-preview .ios-guide figure{display:none}
+  #dbt-web-preview .ios-download{display:block;text-align:center;padding:12px}
+  #dbt-web-preview #ios-link{display:block;font-size:clamp(12px,3.5vw,15px)}
+  #dbt-web-preview #ios-copy{width:100%;margin-top:10px}
 }
