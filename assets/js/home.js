@@ -11,7 +11,11 @@
     var focusTarget = parentReader ? returnFocus.get(parentReader) : trigger;
     root.querySelectorAll('dialog[open]').forEach(function (other) { if (other !== dialog) other.close(); });
     if (focusTarget) returnFocus.set(dialog, focusTarget);
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      var policy = dialog.querySelector('details.uos-policy');
+      if (policy) policy.open = true;
+      dialog.showModal();
+    }
     dialog.scrollTop = 0;
     var close = dialog.querySelector('.close');
     if (close) close.focus({ preventScroll: true });

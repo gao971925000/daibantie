@@ -567,9 +567,9 @@ html{scrollbar-gutter:stable}html.site-dialog-open{overflow:hidden}
 #dbt-web-preview .uos-policy ol{margin:8px 0 0;padding-left:1.5em;list-style:decimal}
 #dbt-web-preview .uos-policy li+li{margin-top:3px}
 #dbt-web-preview #download-uos .linux-options{margin-bottom:0}
-#dbt-web-preview .uos-policy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-#dbt-web-preview .uos-policy :is(summary,a):hover{color:#a44113}
-#dbt-web-preview .uos-policy :is(summary,a):active{color:#552709}
+#dbt-web-preview .uos-policy strong{font-weight:650;white-space:nowrap}
+#dbt-web-preview .uos-policy summary:hover{color:#a44113}
+#dbt-web-preview .uos-policy summary:active{color:#552709}
 @media(max-width:480px){
   #dbt-web-preview .linux-download .reader-head,#dbt-web-preview .linux-body{padding:15px 16px}
   #dbt-web-preview .linux-download .reader-head h2{font-size:18px}
