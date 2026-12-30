@@ -2,7 +2,7 @@
 
 <html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#fffefb" name="theme-color"/><title>待办贴 —— 贴在桌面边缘的轻量待办与便签</title>
-<meta content="待办贴把待办、清单与便签放在桌面边缘，支持日历、四象限、子任务、循环提醒、多种皮肤及图文记录。支持 Windows、macOS 和 Android，手机与电脑同步使用。" name="description"/>
+<meta content="待办贴把待办、清单与便签放在桌面边缘，支持日历、四象限、子任务、循环提醒、多种皮肤及图文记录。支持 Windows、macOS、Android 和 iOS 内测版，手机与电脑同步使用。" name="description"/>
 <script>
 // Set this before layout. Explicit section links and history traversal keep native positioning.
 (function () {
@@ -42,7 +42,7 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261222-win-control" rel="stylesheet"/>
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-ios" rel="stylesheet"/>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=download-list-2"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
@@ -91,7 +91,11 @@
         <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         <span class="download-caption sr" data-download-caption="" role="status"></span>
       </a>
-      <div class="platform-status"><strong>iOS</strong><span>即将推出</span></div>
+      <button class="platform-card" type="button" aria-label="下载 iOS 内测版，查看安装步骤" aria-haspopup="dialog" command="show-modal" commandfor="ios">
+        <strong>iOS</strong>
+        <span class="release-version">内测版</span>
+        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </button>
     </div>
   </div>
   <div id="platform-linux" class="platform-panel platform-linux" role="group" aria-labelledby="os-linux">
@@ -148,6 +152,33 @@
 <div class="footer-main"><a class="brand" href="#dbt-top"><img alt="" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴</a><nav aria-label="帮助与法律信息" class="footer-navigation"><button command="show-modal" commandfor="install-guide">安装说明</button><a class="guide-entry" href="usage-guide.html">使用说明</a><a class="guide-entry watch-guide" href="video-tutorials.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>视频教程</a><a href="mailto:admin@daibantie.com">联系我们</a></nav></div>
 <div class="footer-records"><p>© 2026 待办贴 · 桌面待办与便签</p><div class="filing-links"><a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">鲁ICP备2026062339号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=37082802000470" rel="noopener noreferrer" target="_blank"><img src="assets/police-filing.png" alt="" width="20" height="22" decoding="async"/>鲁公网安备37082802000470号</a></div></div>
 </div></footer>
+<dialog id="ios" aria-labelledby="ios-title" aria-describedby="ios-filing" closedby="any">
+  <div class="reader-head">
+    <div><h2 id="ios-title">安装待办贴 iOS 内测版</h2><p>适用于搭载 iOS 17 或更高版本的 iPhone</p></div>
+    <button type="button" aria-label="关闭 iOS 安装说明" class="close" command="close" commandfor="ios">×</button>
+  </div>
+  <div class="ios-body">
+    <p id="ios-filing">由于正式版还在备案审核中，先提供内测版供大家使用。</p>
+    <div class="ios-guide">
+      <ol role="list">
+        <li>
+          <h3>安装 TestFlight</h3>
+          <p>在 iPhone 上打开 <a href="https://apps.apple.com/cn/app/testflight/id899247664" rel="noopener">App Store</a>，下载 TestFlight，然后回到本页。</p>
+        </li>
+        <li>
+          <h3>接受邀请并安装</h3>
+          <p>点击下方按钮。若出现邀请页，点<span>「在 TestFlight 中查看」</span>。在 TestFlight 中依次点<span>「接受」</span>和<span>「安装」</span>。</p>
+          <a class="ios-join" href="https://testflight.apple.com/join/PrK1KD6N" rel="noopener">加入待办贴内测</a>
+        </li>
+      </ol>
+      <figure>
+        <img width="148" height="148" src="assets/ios-guide.svg" alt="待办贴 iOS 安装指南二维码" loading="lazy"/>
+        <figcaption>用 iPhone 相机扫码<br/>在手机上查看安装步骤</figcaption>
+      </figure>
+    </div>
+    <p class="ios-tip">微信里打不开邀请链接时，请用 Safari 打开本页。</p>
+  </div>
+</dialog>
 <dialog aria-labelledby="macos-install-title" closedby="any" id="macos-install-guide">
 <div class="reader-head">
   <div><h2 id="macos-install-title">macOS 安装流程说明</h2><p>适用于 Apple 芯片和 Intel 芯片的 Mac</p></div>
