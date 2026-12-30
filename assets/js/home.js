@@ -53,7 +53,7 @@
       });
     });
   });
-  ['ios', 'harmonyos'].forEach(function (id) {
+  ['ios', 'harmonyos', 'harmony-pc'].forEach(function (id) {
     var copyButton = document.getElementById(id + '-copy');
     if (!copyButton) return;
     var dialog = document.getElementById(id);

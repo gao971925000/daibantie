@@ -42,8 +42,8 @@
   });
 })();
 </script>
-<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-uos-steps" rel="stylesheet"/>
-<style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=20261230-uos-steps"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
+<link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-harmony-pc" rel="stylesheet"/>
+<style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=20261230-harmony-pc"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
 <nav aria-label="主导航" class="navlinks"><a href="#features">功能</a><a href="#appearance">界面</a><a class="guide-entry" href="usage-guide.html">使用说明</a><a class="guide-entry watch-guide" href="video-tutorials.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>视频教程</a><a href="#faq">常见问题</a></nav>
@@ -114,6 +114,11 @@
       <button class="platform-card" type="button" aria-label="下载统信 UOS 桌面版，选择处理器架构" aria-haspopup="dialog" command="show-modal" commandfor="download-uos">
         <strong>统信</strong>
         <span class="release-version">v1.1.7</span>
+        <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </button>
+      <button class="platform-card" type="button" aria-label="下载 鸿蒙电脑 内测版，查看安装步骤" aria-haspopup="dialog" command="show-modal" commandfor="harmony-pc">
+        <strong>鸿蒙电脑</strong>
+        <span class="release-version">内测版</span>
         <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       </button>
     </div>
@@ -244,6 +249,36 @@
       <button type="button" id="ios-copy" aria-describedby="ios-link">复制链接</button>
     </div>
     <p id="ios-copy-status" role="status"></p>
+  </div>
+</dialog>
+<dialog id="harmony-pc" aria-labelledby="harmony-pc-title" aria-describedby="harmony-pc-filing" closedby="any">
+  <div class="reader-head">
+    <div><h2 id="harmony-pc-title">待办贴鸿蒙电脑版内测</h2><p>适用于鸿蒙电脑</p></div>
+    <button type="button" aria-label="关闭鸿蒙电脑版安装说明" class="close" command="close" commandfor="harmony-pc">×</button>
+  </div>
+  <div class="ios-body">
+    <p id="harmony-pc-filing">邀请链接已包含邀请码。剩余名额和有效期以华为页面为准。</p>
+    <div class="ios-guide">
+      <ol role="list">
+        <li>
+          <h3>在鸿蒙电脑上打开邀请链接</h3>
+          <p>点击下方链接，或将链接复制到鸿蒙电脑的系统浏览器中打开。</p>
+        </li>
+        <li>
+          <h3>加入测试</h3>
+          <p>点击「开始测试」，允许打开应用市场，使用电脑上的华为账号登录并按提示加入测试。</p>
+        </li>
+        <li>
+          <h3>安装待办贴</h3>
+          <p>在应用市场的测试详情页点击「安装」。后续更新请使用同一个华为账号。</p>
+        </li>
+      </ol>
+    </div>
+    <div class="ios-download">
+      <a id="harmony-pc-link" href="https://appgallery.huawei.com/link/invite-test-wap?taskId=b66b0d1e75cf333987abe84a6e048a7c&amp;invitationCode=5IOeAlv3nlR" rel="noopener noreferrer">https://appgallery.huawei.com/link/invite-test-wap?taskId=b66b0d1e75cf333987abe84a6e048a7c&amp;invitationCode=5IOeAlv3nlR</a>
+      <button type="button" id="harmony-pc-copy" aria-describedby="harmony-pc-link">复制链接</button>
+    </div>
+    <p id="harmony-pc-copy-status" role="status"></p>
   </div>
 </dialog>
 <dialog id="harmonyos" aria-labelledby="harmonyos-title" aria-describedby="harmonyos-filing" closedby="any">
