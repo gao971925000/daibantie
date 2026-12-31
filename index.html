@@ -43,6 +43,38 @@
 })();
 </script>
 <link href="https://www.daibantie.com/" rel="canonical"/><link href="assets/app-icon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/home.css?v=20261230-harmony-pc" rel="stylesheet"/>
+<style id="mac-help-images">
+#dbt-web-preview #macos-install-title{text-wrap:balance}
+#dbt-web-preview #macos-install-guide #macos-unverified .mac-first{margin-top:18px;font-size:16px}
+#dbt-web-preview #macos-install-guide .mac-illustrated{padding:0 32px 12px}
+#dbt-web-preview #macos-install-guide .mac-illustrated section{padding:20px 0}
+#dbt-web-preview #macos-install-guide .mac-illustrated p{margin-top:7px;line-height:1.7}
+#dbt-web-preview #macos-install-guide .mac-illustrated .mac-pair{grid-template-columns:minmax(0,1fr) 224px;gap:24px}
+#dbt-web-preview #macos-install-guide .mac-illustrated figure{max-width:224px;margin:0 auto;text-align:center}
+#dbt-web-preview #macos-install-guide .mac-shot{display:block;position:relative;overflow:hidden;background:#fff;border-radius:13px;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+#dbt-web-preview #macos-install-guide .mac-shot:hover{box-shadow:0 0 0 2px var(--orange)}
+#dbt-web-preview #macos-install-guide .mac-shot img{width:100%;max-height:none;height:auto;border:0;border-radius:0}
+#dbt-web-preview #macos-install-guide .mac-shot .mark{position:absolute;pointer-events:none;border:2px solid #e14a1e;border-radius:9px;box-shadow:0 0 0 1px #fffc}
+#dbt-web-preview #macos-install-guide .mac-shot .done{inset:76% 49.4% 9.9% 9.1%}
+#dbt-web-preview #macos-install-guide .mac-shot .again{inset:73.1% 5.4% 14.7% 5.4%}
+#dbt-web-preview #macos-install-guide .mac-shot .ok{inset:76.1% 4% 12.8% 4%}
+#dbt-web-preview #macos-install-guide .mac-illustrated .mac-settings{max-width:none;margin:14px 0 0}
+#dbt-web-preview #macos-install-guide .mac-settings .mac-shot{aspect-ratio:1480/456}
+#dbt-web-preview #macos-install-guide .mac-settings .mac-screen{display:block;position:relative;transform:translateY(-44.62%)}
+#dbt-web-preview #macos-install-guide .mac-shot .privacy{inset:67.2% 69.55% 27.4% .64%}
+#dbt-web-preview #macos-install-guide .mac-shot .open{inset:57% 3.5% 38.5% 84.8%}
+#dbt-web-preview #macos-install-guide .mac-illustrated .mac-last{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#dbt-web-preview #macos-install-guide .mac-last h3{font-size:16px;margin-bottom:14px;justify-content:center}
+#dbt-web-preview #macos-install-guide .mac-last figure{max-width:212px}
+@media(max-width:640px){
+ #dbt-web-preview #macos-install-guide .mac-illustrated{padding:0 18px 6px}
+ #dbt-web-preview #macos-install-guide .mac-illustrated .mac-pair,#dbt-web-preview #macos-install-guide .mac-illustrated .mac-last{grid-template-columns:1fr;gap:16px}
+ #dbt-web-preview #macos-install-guide .mac-last h3{justify-content:flex-start}
+ #dbt-web-preview #macos-install-guide .mac-settings .mac-shot{aspect-ratio:980/350}
+ #dbt-web-preview #macos-install-guide .mac-settings .mac-screen{width:151.02%;transform:translate(-32.5%,-44.62%)}
+ #dbt-web-preview #macos-install-guide .mac-shot .privacy{display:none}
+}
+</style>
 <style>body{margin:0;background:#fffefb}</style><script defer="" src="assets/js/home.js?v=20261230-harmony-pc"></script><script defer="" src="assets/js/home-downloads.js?v=macos-1.1.8"></script></head><body><div id="dbt-web-preview">
 <header id="dbt-top" class="wrap navbar">
 <a class="brand" href="#dbt-top"><img alt="待办贴 Logo" decoding="async" height="80" loading="eager" src="assets/home-20261121/logo.webp" width="80"/>待办贴 </a>
@@ -320,41 +352,56 @@
 </dialog>
 <dialog aria-labelledby="macos-install-title" closedby="any" id="macos-install-guide">
 <div class="reader-head">
-  <div><h2 id="macos-install-title">macOS 安装流程说明</h2><p>适用于 Apple 芯片和 Intel 芯片的 Mac</p></div>
+  <div><h2 id="macos-install-title">macOS 安装说明</h2></div>
   <button type="button" aria-label="关闭 macOS 安装说明" class="close" command="close" commandfor="macos-install-guide">×</button>
 </div>
-<div class="install-body">
-  <nav aria-label="按安装步骤查找" class="install-guide-contents">
-    <a href="#macos-install">选择版本</a>
-    <a href="#macos-warning">安装或升级</a>
-    <a href="#macos-privacy">打开应用</a>
-    <a href="#macos-confirm">钥匙串授权</a>
-    <a href="#macos-auth">遇到问题</a>
-  </nav>
-  <section id="macos-install" tabindex="-1">
-    <h3><span>1</span>选择适合这台 Mac 的版本</h3>
-    <p>打开苹果菜单  →「关于本机」。芯片名称以 Apple M 开头，请下载 <strong>Apple 芯片版</strong>。处理器是 Intel，请下载 <strong>Intel 芯片版</strong>。</p>
-    <p>官网当前提供的两个 Mac 安装包均已使用 Developer ID 签名，并通过 Apple 公证。</p>
+<div class="install-body mac-illustrated">
+  <section id="macos-unverified" class="mac-pair">
+    <div>
+      <h3>如果提示「未打开待办贴.app」</h3>
+      <p>仅在确认是官网原版时，按以下步骤操作。</p>
+      <h3 class="mac-first"><span>1</span>点左下角的「完成」</h3>
+    </div>
+    <figure>
+      <a class="mac-shot" href="assets/docs/install-guide/macos-warning.png" target="_blank" rel="noopener" aria-label="放大查看首次打开提示">
+        <img src="assets/docs/install-guide/macos-warning.png" width="572" height="512" loading="lazy" decoding="async" alt="提示未打开待办贴.app 时，点左下角的完成"/>
+        <span class="mark done" aria-hidden="true"></span>
+      </a>
+    </figure>
   </section>
-  <section id="macos-warning" tabindex="-1">
-    <h3><span>2</span>安装或升级待办贴</h3>
-    <p>若已安装旧版，请先从待办贴菜单选择「退出」，等待保存完成。无需卸载旧版，请保留原有数据和钥匙串项目。</p>
-    <p>双击下载的 .dmg 文件，再双击里面的「待办贴」。出现安装提示时，选择<strong>「安装」</strong>。如果已经安装了相同的版本和构建，应用会直接打开。</p>
+  <section id="macos-privacy">
+    <h3><span>2</span>在系统设置中点「仍要打开」</h3>
+    <p>打开<strong>「系统设置」→「隐私与安全」</strong>，向下滚动到「安全性」，点待办贴右侧的「仍要打开」。</p>
+    <figure class="mac-settings">
+      <a class="mac-shot" href="assets/docs/install-guide/macos-privacy.png" target="_blank" rel="noopener" aria-label="放大查看完整的隐私与安全性设置">
+        <span class="mac-screen">
+          <img src="assets/docs/install-guide/macos-privacy.png" width="1480" height="1524" loading="lazy" decoding="async" alt="系统设置左侧的隐私与安全，右侧安全性区域内待办贴旁的仍要打开"/>
+          <span class="mark privacy" aria-hidden="true"></span><span class="mark open" aria-hidden="true"></span>
+        </span>
+      </a>
+      <figcaption>点击图片查看完整设置窗口</figcaption>
+    </figure>
+    <p>没有「仍要打开」按钮？请从本页重新下载安装包。</p>
   </section>
-  <section id="macos-privacy" tabindex="-1">
-    <h3><span>3</span>以后从「应用程序」打开</h3>
-    <p>安装完成后，在访达中推出「待办贴」磁盘映像。下次从<strong>「访达 → 应用程序」</strong>打开待办贴。如果安装在个人目录，请到个人文件夹的「应用程序」中查找。</p>
-    <p>如果桌面替身仍指向旧磁盘映像，请从已安装的待办贴重新创建替身。</p>
-  </section>
-  <section id="macos-confirm" tabindex="-1">
-    <h3><span>4</span>旧版升级后的钥匙串授权</h3>
-    <p>首次从旧签名版本升级时，macOS 可能分别请求读取隐私密钥和同步缓存密钥。请核对请求方是待办贴，仅在 macOS 系统授权窗口中输入 Mac 登录密码并选择「允许」。</p>
-    <p>待办贴会在本机保留原密钥。旧版保存的登录密码不会迁移，可能需要重新登录待办贴并开启自动登录。</p>
-  </section>
-  <section id="macos-auth" tabindex="-1">
-    <h3><span>5</span>遇到问题怎么办</h3>
-    <p>若提示默认钥匙串已锁定，请在「钥匙串访问」中解锁后重试。若提示没有可用的默认钥匙串，请确认使用原来的 Mac 用户登录。请勿重置钥匙串或删除应用数据。</p>
-    <p class="mac-note">如果 macOS 提示无法验证应用或检测到恶意软件，请停止安装，保留系统保护。请将芯片类型和报错截图发至 admin@daibantie.com，截图中请遮住个人信息。</p>
+  <section class="mac-last">
+    <div id="macos-confirm">
+      <h3><span>3</span>再点一次「仍要打开」</h3>
+      <figure>
+        <a class="mac-shot" href="assets/docs/install-guide/macos-confirm.png" target="_blank" rel="noopener" aria-label="放大查看再次确认弹窗">
+          <img src="assets/docs/install-guide/macos-confirm.png" width="526" height="640" loading="lazy" decoding="async" alt="确认弹窗中间的仍要打开按钮"/>
+          <span class="mark again" aria-hidden="true"></span>
+        </a>
+      </figure>
+    </div>
+    <div id="macos-auth">
+      <h3><span>4</span>在系统弹窗输入 Mac 密码，点「好」</h3>
+      <figure>
+        <a class="mac-shot" href="assets/docs/install-guide/macos-auth.png" target="_blank" rel="noopener" aria-label="放大查看 Mac 系统验证窗口">
+          <img src="assets/docs/install-guide/macos-auth.png" width="508" height="654" loading="lazy" decoding="async" alt="macOS 验证窗口，在 Mac 上输入管理员密码后点好"/>
+          <span class="mark ok" aria-hidden="true"></span>
+        </a>
+      </figure>
+    </div>
   </section>
 </div>
 </dialog>
